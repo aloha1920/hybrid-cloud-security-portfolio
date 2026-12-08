@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"labels":{"environment":"lab","purpose":"resource-governance"},"name":"platform-lab"}}
+  creationTimestamp: "2026-12-07T13:07:18Z"
+  labels:
+    environment: lab
+    kubernetes.io/metadata.name: platform-lab
+    purpose: resource-governance
+  name: platform-lab
+  resourceVersion: "1256"
+  uid: 34292024-8ba4-4e9b-85ab-5571edae8dc7
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active

@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"ResourceQuota","metadata":{"annotations":{},"name":"platform-lab-quota","namespace":"platform-lab"},"spec":{"hard":{"configmaps":"20","limits.cpu":"3","limits.memory":"4Gi","persistentvolumeclaims":"5","pods":"20","requests.cpu":"1500m","requests.memory":"2Gi","secrets":"20","services":"10"}}}
+  creationTimestamp: "2026-12-07T13:08:03Z"
+  name: platform-lab-quota
+  namespace: platform-lab
+  resourceVersion: "1987"
+  uid: f3ccd615-9195-43dc-a0f9-652e77a3d392
+spec:
+  hard:
+    configmaps: "20"
+    limits.cpu: "3"
+    limits.memory: 4Gi
+    persistentvolumeclaims: "5"
+    pods: "20"
+    requests.cpu: 1500m
+    requests.memory: 2Gi
+    secrets: "20"
+    services: "10"
+status:
+  hard:
+    configmaps: "20"
+    limits.cpu: "3"
+    limits.memory: 4Gi
+    persistentvolumeclaims: "5"
+    pods: "20"
+    requests.cpu: 1500m
+    requests.memory: 2Gi
+    secrets: "20"
+    services: "10"
+  used:
+    configmaps: "1"
+    limits.cpu: "2"
+    limits.memory: 1280Mi
+    persistentvolumeclaims: "0"
+    pods: "3"
+    requests.cpu: "1"
+    requests.memory: 512Mi
+    secrets: "0"
+    services: "0"

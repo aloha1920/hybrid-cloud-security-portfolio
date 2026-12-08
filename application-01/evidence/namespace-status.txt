@@ -1,0 +1,2 @@
+NAME           STATUS   AGE   LABELS
+platform-lab   Active   13m   environment=lab,kubernetes.io/metadata.name=platform-lab,purpose=resource-governance

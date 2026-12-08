@@ -1,0 +1,4 @@
+NAME                 READY   STATUS    RESTARTS   AGE     IP           NODE                    NOMINATED NODE   READINESS GATES
+quota-test-a         1/1     Running   0          58s     10.244.0.7   desktop-control-plane   <none>           <none>
+test-defaults        1/1     Running   0          6m45s   10.244.0.5   desktop-control-plane   <none>           <none>
+test-within-limits   1/1     Running   0          5m46s   10.244.0.6   desktop-control-plane   <none>           <none>

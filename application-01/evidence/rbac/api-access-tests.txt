@@ -1,0 +1,21 @@
+RBAC REAL API ACCESS TESTS
+
+Identity:
+system:serviceaccount:platform-lab:pod-reader
+
+Test 1:
+GET /api/v1/namespaces/platform-lab/pods
+Expected: HTTP 200
+Actual: HTTP 200
+Result: PASS
+
+Test 2:
+GET /api/v1/namespaces/platform-lab/secrets
+Expected: HTTP 403
+Actual: HTTP 403
+Result: PASS
+
+Authorization checks:
+get pods: yes
+delete pods: no
+get secrets: no

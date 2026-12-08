@@ -1,0 +1,5 @@
+NAME                               REQUEST                                                                                                                                       LIMIT                                        AGE
+resourcequota/platform-lab-quota   configmaps: 1/20, persistentvolumeclaims: 0/5, pods: 3/20, requests.cpu: 1/1500m, requests.memory: 512Mi/2Gi, secrets: 0/20, services: 0/10   limits.cpu: 2/3, limits.memory: 1280Mi/4Gi   12m
+
+NAME                             CREATED AT
+limitrange/platform-lab-limits   2026-12-07T13:08:03Z

@@ -1,0 +1,115 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns-egress","namespace":"netpol-client"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-08T04:59:55Z"
+    generation: 1
+    name: allow-dns-egress
+    namespace: netpol-client
+    resourceVersion: "4257"
+    uid: c24398d9-4d73-49dc-82a1-814684e858e2
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-https-egress","namespace":"netpol-client"},"spec":{"egress":[{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"104.20.23.154/32"}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-08T05:01:20Z"
+    generation: 1
+    name: allow-https-egress
+    namespace: netpol-client
+    resourceVersion: "4381"
+    uid: e601d60f-28e7-48ae-9fae-e8334ff8cfc8
+  spec:
+    egress:
+    - ports:
+      - port: 443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 104.20.23.154/32
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"deny-all-egress","namespace":"netpol-client"},"spec":{"egress":[],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-08T04:58:42Z"
+    generation: 1
+    name: deny-all-egress
+    namespace: netpol-client
+    resourceVersion: "4153"
+    uid: 28ed756b-cd1f-478d-89e2-bd4d37976201
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-client-http","namespace":"netpol-test"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"purpose":"network-policy-client"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"web"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-08T04:44:41Z"
+    generation: 1
+    name: allow-client-http
+    namespace: netpol-test
+    resourceVersion: "2941"
+    uid: 546f89b7-319d-4dde-a002-de4d34ceb5d9
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            purpose: network-policy-client
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: web
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"deny-all-ingress","namespace":"netpol-test"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-08T04:43:44Z"
+    generation: 1
+    name: deny-all-ingress
+    namespace: netpol-test
+    resourceVersion: "2855"
+    uid: e90a1500-564f-41fc-8afc-c8f911b852cf
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

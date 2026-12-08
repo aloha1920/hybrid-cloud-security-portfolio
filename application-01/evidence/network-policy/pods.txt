@@ -1,0 +1,15 @@
+NAMESPACE            NAME                                               READY   STATUS             RESTARTS        AGE   IP              NODE                       NOMINATED NODE   READINESS GATES
+default              client                                             0/1     CrashLoopBackOff   9 (3m58s ago)   26m   192.168.244.6   netpol-lab-control-plane   <none>           <none>
+default              outsider                                           1/1     Running            0               20m   192.168.244.8   netpol-lab-control-plane   <none>           <none>
+kube-system          calico-kube-controllers-f496cd4cd-jp5jv            1/1     Running            0               35m   192.168.244.2   netpol-lab-control-plane   <none>           <none>
+kube-system          calico-node-vqngv                                  1/1     Running            0               35m   172.23.0.5      netpol-lab-control-plane   <none>           <none>
+kube-system          coredns-589f44dc88-9pzjb                           1/1     Running            0               47m   192.168.244.3   netpol-lab-control-plane   <none>           <none>
+kube-system          coredns-589f44dc88-dh4sq                           1/1     Running            0               47m   192.168.244.4   netpol-lab-control-plane   <none>           <none>
+kube-system          etcd-netpol-lab-control-plane                      1/1     Running            0               47m   172.23.0.5      netpol-lab-control-plane   <none>           <none>
+kube-system          kube-apiserver-netpol-lab-control-plane            1/1     Running            0               47m   172.23.0.5      netpol-lab-control-plane   <none>           <none>
+kube-system          kube-controller-manager-netpol-lab-control-plane   1/1     Running            2 (26m ago)     47m   172.23.0.5      netpol-lab-control-plane   <none>           <none>
+kube-system          kube-proxy-5k95d                                   1/1     Running            0               47m   172.23.0.5      netpol-lab-control-plane   <none>           <none>
+kube-system          kube-scheduler-netpol-lab-control-plane            1/1     Running            2 (26m ago)     47m   172.23.0.5      netpol-lab-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-855c7b7774-sgfkc            1/1     Running            0               47m   192.168.244.1   netpol-lab-control-plane   <none>           <none>
+netpol-client        client                                             1/1     Running            0               23m   192.168.244.7   netpol-lab-control-plane   <none>           <none>
+netpol-test          web                                                1/1     Running            0               27m   192.168.244.5   netpol-lab-control-plane   <none>           <none>
