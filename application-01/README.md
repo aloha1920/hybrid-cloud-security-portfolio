@@ -101,6 +101,7 @@ Egress policies:
 - deny-all-egress
 - allow-dns-egress
 - allow-https-egress
+- allow-web-http-egress
 
 Validation results:
 - Calico node readiness: PASS
@@ -110,6 +111,7 @@ Validation results:
 - Default egress: BLOCKED
 - DNS-only egress: DNS resolution successful
 - Selective HTTPS egress: HTTP/2 200
+- Authorized HTTP egress to web Pod: HTTP 200 (Pod IP, Service IP, Service DNS)
 
 The HTTPS allow rule uses an IP-based /32 destination allowlist.
 It is not an FQDN-based policy.
@@ -144,7 +146,7 @@ See:
 | Calico CNI | PASS |
 | Ingress NetworkPolicy | PASS |
 | Egress NetworkPolicy | PASS |
-| NetworkPolicy evidence integrity | 12/12 SHA-256 OK |
+| NetworkPolicy evidence integrity | 14/14 SHA-256 OK |
 
 ## Limitations
 
@@ -163,7 +165,7 @@ NetworkPolicy evidence integrity was verified using:
     cd evidence/network-policy
     sha256sum -c SHA256SUMS
 
-All 12 recorded files passed the checksum verification.
+All 14 recorded files passed the checksum verification.
 
 ## Project Status
 

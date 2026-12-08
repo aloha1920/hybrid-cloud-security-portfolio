@@ -112,3 +112,56 @@ or threat scenario.
   may need updating when the destination IP changes.
 - No FQDN-based egress policy validation.
 - No multi-node or broader external-network validation was performed.
+
+## 9. HTTP Egress Remediation — 2026-12-08
+
+### Initial Failure
+
+The client Pod in netpol-client could not connect to the web
+Pod using TCP/80.
+
+Observed results:
+- Direct Web Pod IP: connection timed out after 5 seconds.
+- Web Service ClusterIP: connection timed out after 5 seconds.
+- Local web server test: HTTP 200.
+
+The client namespace had DNS and HTTPS egress permissions,
+but no matching HTTP egress permission.
+
+### Remediation
+
+Created and applied NetworkPolicy:
+
+- Name: allow-web-http-egress
+- Namespace: netpol-client
+- Source Pod selector: all Pods in netpol-client
+- Destination namespace: netpol-test
+- Destination Pod selector: app=web
+- Protocol: TCP
+- Destination port: 80
+
+The existing deny-all-egress policy was retained.
+The existing allow-client-http ingress policy was retained.
+
+### Post-remediation Test Results
+
+| Test | Expected | Observed | Status |
+|---|---|---|---|
+| Client to Web Pod IP (192.168.244.15) | HTTP 200 | HTTP 200 | PASS |
+| Client to Web Service (10.96.122.93) | HTTP 200 | HTTP 200 | PASS |
+| Client to web.netpol-test.svc.cluster.local | HTTP 200 | HTTP 200 | PASS |
+
+### Remediation Conclusion
+
+All three post-remediation HTTP connectivity tests succeeded.
+
+The results support the conclusion that the missing
+TCP/80 egress permission caused the observed connectivity failure.
+
+The egress permission is restricted to the web Pod
+in netpol-test. Unrestricted egress was not introduced.
+
+### Additional Evidence
+
+- allow-web-http-egress.yaml
+- http-connectivity-test-report.md

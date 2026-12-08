@@ -54,3 +54,28 @@ Not yet validated:
 
 The HTTPS egress rule uses an IP-based /32 allowlist.
 The destination IP may change, requiring policy maintenance.
+
+## Additional HTTP Egress Evidence
+
+| File | Purpose |
+|---|---|
+| allow-web-http-egress.yaml | Allows TCP/80 egress to the web Pod in netpol-test |
+| http-connectivity-test-report.md | Records HTTP connectivity results before and after remediation |
+
+## Additional Validation
+
+Validated on 2026-12-08:
+- Client to Web Pod IP: HTTP 200
+- Client to Web Service ClusterIP: HTTP 200
+- Client to Web Service DNS name: HTTP 200
+- HTTP egress restricted to namespace netpol-test and Pod selector app=web
+- Default-deny egress retained
+
+The HTTP remediation adds a targeted egress permission.
+The existing ingress policy allow-client-http remains required
+to permit the corresponding inbound traffic.
+
+## Updated Evidence Integrity
+
+The SHA256SUMS manifest contains 14 evidence entries.
+All 14 entries passed SHA-256 verification.
