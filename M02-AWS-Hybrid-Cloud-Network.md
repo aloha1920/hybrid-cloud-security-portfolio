@@ -6,9 +6,9 @@
 
 ## Executive summary
 
-M02 progressed through read-only inspection of the existing AWS VPC, subnet, route-table, Network ACL and default Security Group configuration. AWS CLI authentication and a Terraform credential-process bridge were verified. Terraform successfully initialized, validated and planned a read-only discovery configuration.
+M02 progressed from read-only inspection of the existing AWS network to a proposed multi-AZ network architecture documented in Terraform. The design includes private application and data subnets, dedicated route tables, an internet-facing Application Load Balancer, a target group and least-privilege Security Group rules. AWS CLI authentication and the Terraform credential-process bridge were verified; Terraform initialization, formatting, validation and planning succeeded.
 
-No AWS resources were created, modified or deleted. No `terraform apply` was run.
+The latest Terraform plan proposes 21 resources to add, 0 to change and 0 to destroy. These are planned resources only: no AWS resources were created, modified or deleted, and no `terraform apply` was run.
 
 ## 1. Existing VPC and subnets
 
