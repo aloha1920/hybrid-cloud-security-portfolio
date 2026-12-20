@@ -1,6 +1,6 @@
 # M02 — AWS Hybrid Cloud & Network Assessment
 
-**Status:** Discovery and design preparation completed; deployment not performed.  
+**Status:** Architecture design and Terraform validation completed; deployment not performed.  
 **AWS Region:** `eu-north-1` (Stockholm)  
 **Repository:** `hybrid-cloud-security-portfolio`
 
@@ -66,17 +66,17 @@ No new Security Groups were created. Workload-specific Security Groups should us
 - A budget named `My Zero-Spend Budget` was observed with a USD 1 monthly budget and an alert threshold above USD 0.01. Budget alerts are notifications, not a hard spending cap.
 - No budget or identity settings were changed during this work.
 
-## 6. Terraform read-only discovery
+## 6. Terraform architecture and validation
 
 Working directory: `m02-network/`
 
 Verified:
-- `terraform init -input=false`: successful.
-- `terraform fmt -recursive`: successful.
-- `terraform validate`: successful after correcting an unsupported function reference and an output/local name mismatch.
-- `AWS_PROFILE=terraform-bridge terraform plan -input=false -lock=false`: successful.
+- `terraform init -input=false -plugin-dir="$PWD/.terraform/providers"`: successful with AWS provider `v5.100.0`.
+- `terraform fmt -check -recursive`: successful.
+- `terraform validate`: successful.
+- `AWS_PROFILE=terraform-bridge terraform plan -input=false -lock=false -out=m02-review.tfplan`: successful.
 
-The plan read the existing VPC and its three subnets and proposed output values only. It did not propose AWS resource creation, modification or deletion. Applying the plan would write Terraform state outputs, but is not needed for this assessment and was not done.
+The latest plan reports **21 to add, 0 to change and 0 to destroy**. The planned resources are proposed Terraform configuration only; the plan file is local and excluded from version control. No `terraform apply` was executed, and no AWS resources were created, modified or deleted.
 
 ## 7. Proposed private subnet layout
 
@@ -97,22 +97,25 @@ The no-overlap check in this discovery configuration is scoped to the currently 
 
 No subnet, route table, route, NAT Gateway or Security Group has been deployed.
 
-## 8. Hybrid connectivity and open design decisions
+## 8. Hybrid connectivity and private subnet egress decision
 
-The on-premises LAN CIDR has not yet been supplied. Therefore IP overlap with the on-premises network is not assessed, and VPN/Direct Connect routing is not designed yet.
+**Selected hybrid connectivity: AWS Site-to-Site VPN.** It is the initial design choice because it provides encrypted IPsec connectivity and is a simpler, lower-commitment starting point than provisioning AWS Direct Connect. Direct Connect is deferred unless sustained throughput, predictable network performance or business requirements justify its additional service and circuit costs.
 
-Application ports, egress requirements, DNS needs and private workload update paths are also not yet defined. NAT Gateway remains deferred pending a cost and architecture review.
+The on-premises LAN CIDR has not yet been supplied. Therefore address overlap cannot yet be verified, and exact VPN routes, customer-gateway details and route propagation remain deployment prerequisites. The VPN is a documented design decision, not a deployed connection.
 
-## 9. Next steps
+**Private subnet egress:** no NAT Gateway in the initial design. Application and data subnets remain without a default route to the public Internet. Add only the required VPC endpoints for AWS service access (for example, an S3 gateway endpoint and interface endpoints such as Systems Manager where needed). Endpoint selection must be based on actual workload dependencies and cost. If application workloads later require general outbound Internet access, reassess NAT Gateway or another controlled egress design rather than opening direct Internet access from private subnets.
 
-1. Confirm on-premises LAN CIDR and check for address overlap.
-2. Confirm application ports, traffic flows, DNS and egress requirements.
-3. Finalize private subnet and route-table design.
-4. Design least-privilege Security Groups and decide whether custom NACLs are warranted.
-5. Review Terraform plan and any estimated AWS costs.
-6. Obtain explicit approval before any deployment.
-7. Test, document and add deployment evidence only after approved implementation.
+DNS forwarding/resolution between on-premises and AWS, required application flows, and the on-premises routing policy must be confirmed before implementation.
+
+## 9. Deployment prerequisites and next steps
+
+1. Obtain the on-premises LAN CIDR; verify it against every VPC CIDR association and subnet allocation.
+2. Confirm VPN peer details, BGP/static routing choice, DNS requirements and permitted on-premises-to-AWS traffic.
+3. Confirm application dependencies and select only the necessary VPC endpoints; revisit NAT only if general outbound Internet access is required.
+4. Before deployment, re-check all live VPC/subnet allocations and strengthen CIDR overlap validation beyond the currently observed /20 subnet inventory.
+5. Review the final Terraform plan and estimated AWS costs, then obtain explicit deployment approval.
+6. Implement and test only after approval. HTTPS listener setup additionally requires a validated domain and an ACM certificate in `eu-north-1`; the target group requires registered, healthy application targets.
 
 ## Change-control statement
 
-This M02 work was limited to inspection and Terraform planning. No AWS infrastructure changes were made, and no `terraform apply` was executed.
+This M02 deliverable includes architecture design and Terraform configuration/plan review. The latest plan proposes 21 resources to add, 0 to change and 0 to destroy. **No AWS infrastructure changes were made and no `terraform apply` was executed.** VPN connectivity, VPC endpoints and any future NAT Gateway remain design decisions/prerequisites and have not been provisioned.
