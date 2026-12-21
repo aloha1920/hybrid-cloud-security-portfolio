@@ -2,26 +2,24 @@
 
 ## Project Overview
 
-This project demonstrates the implementation and validation of
-Kubernetes platform security and namespace-level resource governance.
+This project demonstrates the implementation and validation of Kubernetes platform security and namespace-level resource governance.
 
-The lab focuses on resource controls, least-privilege access management,
-and network traffic isolation using Kubernetes-native security controls
-and Calico CNI.
+The lab focuses on resource controls, least-privilege access management, workload hardening, Pod Security Standards, and network traffic isolation using Kubernetes-native security controls and Calico CNI.
 
 ## Objectives
 
 - Enforce namespace-level resource governance.
 - Apply CPU and memory constraints using ResourceQuota and LimitRange.
 - Implement least-privilege access using Kubernetes RBAC.
+- Enforce Pod Security Standards (PSS) at the restricted level.
+- Harden workloads with non-root execution, seccomp, dropped capabilities, and a read-only root filesystem.
 - Deploy Calico CNI and enforce ingress and egress NetworkPolicies.
 - Validate security controls through practical tests.
 - Maintain evidence and SHA-256 integrity checks.
 
 ## Lab Architecture
 
-![Application 01 Architecture](architecture/application-01-architecture.png)
-The project uses two separate local Kubernetes lab environments.
+The project uses separate local Kubernetes lab environments for resource governance/RBAC, network security, and workload security validation.
 
 ### Environment 1 — Resource Governance and RBAC
 
@@ -40,6 +38,15 @@ The project uses two separate local Kubernetes lab environments.
 - Application namespace: netpol-test
 - Client namespace: netpol-client
 
+### Environment 3 — Pod Security and Workload Hardening
+
+- Platform: Minikube (Docker driver)
+- Cluster context: minikube-calico
+- Kubernetes version observed: v1.37.0
+- Namespace: security-lab
+- Workload: pss-secure-pod
+- Image: busybox:1.36
+
 ## Security Controls Implemented
 
 ### 1. Resource Governance
@@ -49,11 +56,9 @@ Implemented:
 - ResourceQuota
 - LimitRange
 
-ResourceQuota enforces namespace-level limits for CPU, memory,
-Pods, Services, ConfigMaps, Secrets and PersistentVolumeClaims.
+ResourceQuota enforces namespace-level limits for CPU, memory, Pods, Services, ConfigMaps, Secrets and PersistentVolumeClaims.
 
-LimitRange defines minimum and maximum resource constraints
-and injects default CPU and memory requests and limits.
+LimitRange defines minimum and maximum resource constraints and injects default CPU and memory requests and limits.
 
 Validation results:
 - Default resource values injected successfully.
@@ -87,9 +92,33 @@ Validation results:
 - Real API Pod request: HTTP 200
 - Real API Secret request: HTTP 403
 
+A separate restricted ServiceAccount, app-restricted in security-lab, was also checked and denied permission to get Secrets. The test used Kubernetes authorization impersonation. The namespace contained no Secret objects at the time of the check; therefore this validates the RBAC permission boundary, not secret retrieval or application-level secret injection.
+
 Status: VALIDATED
 
-### 3. Calico Network Security
+### 3. Pod Security Standards (PSS) and Workload Hardening
+
+Namespace security-lab was labeled with:
+- pod-security.kubernetes.io/enforce=restricted
+- pod-security.kubernetes.io/audit=restricted
+- pod-security.kubernetes.io/warn=restricted
+
+Validation results:
+- A deliberately non-compliant test Pod was rejected by the restricted policy: PASS.
+- The compliant pss-secure-pod was created and reached Running/Ready: PASS.
+- runAsNonRoot=true and runAsUser=1000: configured.
+- seccompProfile.type=RuntimeDefault: configured.
+- allowPrivilegeEscalation=false: configured.
+- capabilities.drop=[ALL]: configured.
+- readOnlyRootFilesystem=true: configured.
+- automountServiceAccountToken=false: configured on the workload Pod.
+
+Status: VALIDATED
+
+Manifest:
+- `manifests/pss/pss-secure-pod.yaml`
+
+### 4. Calico Network Security
 
 Deployed Calico CNI v3.33.1 in the kind cluster.
 
@@ -113,10 +142,17 @@ Validation results:
 - Selective HTTPS egress: HTTP/2 200
 - Authorized HTTP egress to web Pod: HTTP 200 (Pod IP, Service IP, Service DNS)
 
-The HTTPS allow rule uses an IP-based /32 destination allowlist.
-It is not an FQDN-based policy.
+The HTTPS allow rule uses an IP-based /32 destination allowlist. It is not an FQDN-based policy.
 
 Status: VALIDATED
+
+### 5. Container Image Vulnerability Scanning
+
+- Trivy v0.77.0 is installed in the lab environment.
+- The image scan for `busybox:1.36` was attempted with HIGH and CRITICAL severity filtering.
+- The vulnerability database download stalled because of the slow network connection and was stopped.
+
+Status: PENDING — no vulnerability result is claimed. The image has not been declared free of vulnerabilities.
 
 ## Evidence and Test Reports
 
@@ -135,6 +171,7 @@ See:
 - `evidence/`
 - `evidence/rbac/`
 - `evidence/network-policy/`
+- `manifests/pss/`
 
 ## Security Validation Summary
 
@@ -143,19 +180,26 @@ See:
 | ResourceQuota | PASS |
 | LimitRange | PASS |
 | RBAC least privilege | PASS |
+| Restricted PSS enforcement | PASS |
+| PSS negative test | PASS — non-compliant Pod rejected |
+| Workload security context | PASS |
 | Calico CNI | PASS |
 | Ingress NetworkPolicy | PASS |
 | Egress NetworkPolicy | PASS |
 | NetworkPolicy evidence integrity | 14/14 SHA-256 OK |
+| Trivy image vulnerability scan | PENDING — database download blocked by slow connectivity |
 
 ## Limitations
 
-- Both environments are local lab clusters.
-- Resource governance and RBAC were tested in Docker Desktop Kubernetes.
+- All environments are local lab clusters.
+- Resource governance and original RBAC tests were performed in Docker Desktop Kubernetes.
 - NetworkPolicy enforcement was tested in a single-node kind cluster.
+- PSS and workload hardening were tested in the Minikube cluster described above.
 - Multi-node networking has not been validated.
 - FQDN-based egress policy has not been validated.
 - HTTPS egress testing used one resolved external IP.
+- The restricted ServiceAccount permission check validates authorization only; no Secret object was present in security-lab during the check.
+- Trivy vulnerability scanning remains pending because its vulnerability database could not be downloaded.
 - Production readiness has not been established.
 
 ## Evidence Integrity
@@ -169,20 +213,21 @@ All 14 recorded files passed the checksum verification.
 
 ## Project Status
 
-**Application 01: IN PROGRESS**
+**Application 01: VALIDATED WITH DOCUMENTED LIMITATION**
 
 Validated components:
 - ResourceQuota
 - LimitRange
 - RBAC
+- Restricted Pod Security Standards
+- Workload hardening
 - Calico CNI
 - Ingress NetworkPolicy
 - Egress NetworkPolicy
 
-Additional portfolio documentation and final review remain.
+Pending:
+- Trivy image vulnerability scan, blocked by slow network connectivity.
 
 ## Disclaimer
 
-This is a hands-on Kubernetes security lab project.
-The results demonstrate the tested configurations and behaviors
-in the stated environments; they are not a production security audit.
+This is a hands-on Kubernetes security lab project. The results demonstrate the tested configurations and behaviors in the stated environments; they are not a production security audit.
