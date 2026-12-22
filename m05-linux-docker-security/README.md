@@ -111,3 +111,9 @@ container and image were not modified.
 M05 demonstrates Linux security inspection, vulnerability-driven
 image remediation, hardened Docker runtime configuration, and
 functional verification with documented limitations.
+
+## GitHub Publication Evidence
+
+The M05 lab was committed and pushed successfully to the main branch.
+
+![M05 GitHub publication evidence](evidence/screenshots/github-m05-commit.webp)
