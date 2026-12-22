@@ -128,3 +128,9 @@ Do not use this configuration as-is for production workloads.
 See runbooks/observability-operations.md.
 
 Check Kubernetes Pod health, Prometheus targets, Grafana datasource health and Loki ingestion when troubleshooting.
+
+## 10. GitHub Publication Evidence
+
+The screenshot below confirms that the M04 observability project was committed and pushed to the public GitHub repository.
+
+![M04 GitHub commit evidence](evidence/screenshots/github-m04-commit.webp)
