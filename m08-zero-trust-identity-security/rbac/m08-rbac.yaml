@@ -1,0 +1,47 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: m08-analyst-role
+  namespace: m08-zero-trust
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: m08-auditor-role
+  namespace: m08-zero-trust
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: m08-analyst-binding
+  namespace: m08-zero-trust
+subjects:
+  - kind: ServiceAccount
+    name: m08-analyst
+    namespace: m08-zero-trust
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: m08-analyst-role
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: m08-auditor-binding
+  namespace: m08-zero-trust
+subjects:
+  - kind: ServiceAccount
+    name: m08-auditor
+    namespace: m08-zero-trust
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: m08-auditor-role

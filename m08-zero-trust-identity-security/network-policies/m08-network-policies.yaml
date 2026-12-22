@@ -1,0 +1,80 @@
+# M08 Zero Trust Network Segmentation
+# DESIGN ONLY: Not applied to any Kubernetes cluster.
+# Enforcement requires a CNI that supports Kubernetes NetworkPolicy.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: m08-default-deny
+  namespace: m08-zero-trust
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# Permit DNS queries to CoreDNS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: m08-allow-dns-egress
+  namespace: m08-zero-trust
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
+# Permit only explicitly labelled client Pods to reach labelled target Pods.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: m08-allow-client-to-target
+  namespace: m08-zero-trust
+spec:
+  podSelector:
+    matchLabels:
+      app: m08-target
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: m08-client
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+# Permit explicitly labelled clients to initiate approved connections to targets.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: m08-allow-client-to-target-egress
+  namespace: m08-zero-trust
+spec:
+  podSelector:
+    matchLabels:
+      app: m08-client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: m08-target
+      ports:
+        - protocol: TCP
+          port: 8080

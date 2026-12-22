@@ -1,0 +1,61 @@
+{
+  "suite": "M08 RBAC Least Privilege Validation",
+  "results": [
+    {
+      "test": "analyst-list-pods",
+      "identity": "m08-analyst",
+      "verb": "list",
+      "resource": "pods",
+      "expected": "yes",
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "test": "analyst-get-secrets",
+      "identity": "m08-analyst",
+      "verb": "get",
+      "resource": "secrets",
+      "expected": "no",
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "test": "analyst-delete-pods",
+      "identity": "m08-analyst",
+      "verb": "delete",
+      "resource": "pods",
+      "expected": "no",
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "test": "auditor-list-events",
+      "identity": "m08-auditor",
+      "verb": "list",
+      "resource": "events",
+      "expected": "yes",
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "test": "auditor-get-secrets",
+      "identity": "m08-auditor",
+      "verb": "get",
+      "resource": "secrets",
+      "expected": "no",
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "test": "auditor-create-pods",
+      "identity": "m08-auditor",
+      "verb": "create",
+      "resource": "pods",
+      "expected": "no",
+      "actual": "no",
+      "status": "PASS"
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}
