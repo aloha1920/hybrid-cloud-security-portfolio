@@ -1,24 +1,5 @@
-# Secrets and credentials
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 .env
-.env.*
-*.key
-*.pem
-*.p12
-*.pfx
-*.kubeconfig
-kubeconfig
-id_rsa
-id_ed25519
-
-# Local Kubernetes configuration
-.kube/
-.kubeconfig
-
-# Temporary files
-*.log
-*.tmp
-*~
-
-# OS files
-.DS_Store
-Thumbs.db
