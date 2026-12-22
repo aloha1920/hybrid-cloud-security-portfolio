@@ -1,0 +1,11 @@
+{
+  "test": "MQTT anonymous connection check",
+  "target": "127.0.0.1:1883",
+  "credentials_used": false,
+  "publish_or_subscribe": false,
+  "container_modified": false,
+  "tested_at": "2026-12-22T09:42:08.209810+00:00",
+  "response_hex": "20020005",
+  "connack_return_code": 5,
+  "result": "PASS - anonymous connection rejected"
+}

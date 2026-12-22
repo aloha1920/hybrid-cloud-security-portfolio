@@ -1,0 +1,20 @@
+{
+  "module": "M10 - OT/ICS, IoT & Mobile Security",
+  "assessment": "Initial read-only MQTT configuration and Docker metadata review",
+  "observations": {
+    "anonymous_access": "disabled",
+    "password_file": "configured; permissions 0600",
+    "persistence": "enabled",
+    "listener": "1883",
+    "host_binding": "127.0.0.1:1883",
+    "acl_file": "not found in inspected configuration",
+    "tls_configuration": "not found in inspected configuration",
+    "container_readonly_rootfs": false,
+    "container_privileged": false,
+    "capability_drop": "not configured",
+    "healthcheck": "not configured"
+  },
+  "secrets_recorded": false,
+  "existing_container_modified": false,
+  "validated_at": "2026-12-22T09:40:10.451877+00:00"
+}

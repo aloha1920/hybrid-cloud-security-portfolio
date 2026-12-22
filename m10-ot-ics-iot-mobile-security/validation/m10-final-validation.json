@@ -1,0 +1,17 @@
+{
+  "module": "M10 - OT/ICS, IoT & Mobile Security",
+  "artifact_validation": "PASS",
+  "anonymous_mqtt_connection_test": "PASS - anonymous connection rejected",
+  "mqtt_connack_return_code": 5,
+  "mqtt_acl": "DESIGN ONLY - NOT APPLIED OR TESTED",
+  "ot_ics": "REFERENCE ARCHITECTURE AND THREAT MODEL DOCUMENTED",
+  "mobile_security": "ASSESSMENT PLAN DOCUMENTED - NO APP TESTED",
+  "existing_mosquitto_container_modified": false,
+  "secrets_recorded": false,
+  "limitations": [
+    "MQTT password authentication not independently tested",
+    "MQTT topic ACL behavior not tested",
+    "TLS not evidenced in inspected configuration",
+    "No live OT/ICS device or mobile application tested"
+  ]
+}
