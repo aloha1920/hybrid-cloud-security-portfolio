@@ -149,10 +149,16 @@ Status: VALIDATED
 ### 5. Container Image Vulnerability Scanning
 
 - Trivy v0.77.0 is installed in the lab environment.
-- The image scan for `busybox:1.36` was attempted with HIGH and CRITICAL severity filtering.
-- The vulnerability database download stalled because of the slow network connection and was stopped.
+- Scan evidence is stored in `evidence/trivy/`.
+- `alpine:3.21` (Alpine 3.21.10): 4 findings — 3 HIGH, 1 MEDIUM, 0 CRITICAL.
+- Trivy metadata reports `EOSL: true` for Alpine 3.21.10.
+- `busybox:1.36`: the JSON report contains no scan Results and no OS metadata. This is not a clean vulnerability result and does not establish that the image is vulnerability-free.
 
-Status: PENDING — no vulnerability result is claimed. The image has not been declared free of vulnerabilities.
+Evidence:
+- `evidence/trivy/alpine-3.21.json`
+- `evidence/trivy/busybox-1.36.json`
+
+Status: PARTIAL — Alpine vulnerability findings documented; BusyBox vulnerability assessment remains inconclusive.
 
 ## Evidence and Test Reports
 
@@ -187,7 +193,7 @@ See:
 | Ingress NetworkPolicy | PASS |
 | Egress NetworkPolicy | PASS |
 | NetworkPolicy evidence integrity | 14/14 SHA-256 OK |
-| Trivy image vulnerability scan | PENDING — database download blocked by slow connectivity |
+| Trivy image vulnerability scan | PARTIAL — Alpine: 3 HIGH, 1 MEDIUM; BusyBox: inconclusive, no scan Results |
 
 ## Limitations
 
@@ -199,7 +205,7 @@ See:
 - FQDN-based egress policy has not been validated.
 - HTTPS egress testing used one resolved external IP.
 - The restricted ServiceAccount permission check validates authorization only; no Secret object was present in security-lab during the check.
-- Trivy vulnerability scanning remains pending because its vulnerability database could not be downloaded.
+- Trivy assessment is partial: Alpine 3.21.10 has 4 documented findings and is marked EOSL; the BusyBox report contains no scan Results, so its vulnerability status remains inconclusive.
 - Production readiness has not been established.
 
 ## Evidence Integrity
@@ -213,7 +219,7 @@ All 14 recorded files passed the checksum verification.
 
 ## Project Status
 
-**Application 01: VALIDATED WITH DOCUMENTED LIMITATION**
+**Application 01: VALIDATED WITH DOCUMENTED LIMITATIONS**
 
 Validated components:
 - ResourceQuota
@@ -224,9 +230,12 @@ Validated components:
 - Calico CNI
 - Ingress NetworkPolicy
 - Egress NetworkPolicy
+- Trivy evidence collection for Alpine and BusyBox, with documented assessment limitations
 
-Pending:
-- Trivy image vulnerability scan, blocked by slow network connectivity.
+Remaining limitations:
+- Alpine 3.21.10 is marked EOSL and has 3 HIGH and 1 MEDIUM findings.
+- BusyBox vulnerability assessment is inconclusive because its report contains no scan Results.
+- Production readiness has not been established.
 
 ## Disclaimer
 
