@@ -1,0 +1,2 @@
+Dashboard: Kubernetes / Compute Resources / Cluster
+Panels: 22

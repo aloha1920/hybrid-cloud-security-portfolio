@@ -1,0 +1,17 @@
+up | monitoring-grafana |
+up | monitoring-kube-prometheus-alertmanager |
+up | monitoring-kube-prometheus-alertmanager |
+up | apiserver |
+up | coredns |
+down | kube-controller-manager | Get "https://192.168.49.2:10257/metrics": dial tcp 192.168.49.2:10257: connect: connection refused
+down | kube-etcd | Get "http://192.168.49.2:2381/metrics": dial tcp 192.168.49.2:2381: connect: connection refused
+up | kube-proxy |
+down | kube-scheduler | Get "https://192.168.49.2:10259/metrics": dial tcp 192.168.49.2:10259: connect: connection refused
+up | kubelet |
+up | kubelet |
+up | kubelet |
+up | monitoring-kube-prometheus-operator |
+up | monitoring-kube-prometheus-prometheus |
+up | monitoring-kube-prometheus-prometheus |
+up | kube-state-metrics |
+up | node-exporter |
