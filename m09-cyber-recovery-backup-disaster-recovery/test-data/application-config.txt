@@ -1,0 +1,4 @@
+environment=disaster-recovery-lab
+service=synthetic-demo
+log_level=INFO
+secret_storage=external

@@ -1,0 +1,32 @@
+{
+  "module": "M09 - Cyber Recovery, Backup & Disaster Recovery",
+  "dataset": "Synthetic test data only",
+  "backup": {
+    "archive": "m09-cyber-recovery-backup-disaster-recovery/backup/m09-synthetic-backup.tar.gz.gpg",
+    "encryption": "GPG symmetric AES-256",
+    "sha256": "1aadb74adec50d646cf25552f718b6826cb3242b38550b6c78bd0163c458d6ce",
+    "integrity_check": "PASS"
+  },
+  "recovery": {
+    "destination": "m09-cyber-recovery-backup-disaster-recovery/recovery/restored-data/test-data",
+    "files_restored": 3,
+    "restored_files": [
+      "application-config.txt",
+      "customer-records.json",
+      "transaction-log.csv"
+    ],
+    "content_comparison": "PASS"
+  },
+  "objectives": {
+    "target_rpo": "24 hours (lab target; not measured)",
+    "target_rto": "4 hours (lab target; not measured)"
+  },
+  "result": "PASS",
+  "limitations": [
+    "Local WSL backup only; no off-site or immutable copy.",
+    "RPO and RTO targets were not measured.",
+    "No automated scheduling or retention rotation was implemented.",
+    "Host or storage loss resilience was not tested."
+  ],
+  "validated_at": "2026-12-22T08:16:58.560963+00:00"
+}
