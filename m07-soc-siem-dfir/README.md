@@ -35,3 +35,27 @@ Evidence:
 
 ## Conclusion
 The lab successfully demonstrated Kubernetes pod log collection through Alloy into Loki and validated three LogQL searches against synthetic security events.
+
+
+## Phase 2 — SOC Analyst and DFIR Exercises
+
+### N1 Analyst Triage
+Three synthetic cases were classified:
+- M07-SOC-001: five simulated SSH failures — escalated to N2.
+- M07-SOC-002: one simulated sudo event — authorization review.
+- M07-SOC-003: one simulated Kubernetes 403 event — escalated to N2.
+
+Record: `incident-reports/m07-n1-triage-cases.json`
+
+### N2 Investigation
+The two high-severity simulation cases were reviewed for event correlation, identity, source, and potential impact. No successful login, Secret disclosure, or compromise was evidenced.
+
+Record: `incident-reports/m07-n2-investigation-report.json`
+
+### DFIR Evidence Handling
+A SHA-256 evidence manifest was created for five lab artifacts. All five hashes passed integrity verification. A custody record documents local collection and storage; no evidence transfer occurred.
+
+Record: `evidence/chain-of-custody-manifest.json`
+
+### Phase 2 Limitations
+These are controlled synthetic exercises, not real incident investigations. No actual host or Kubernetes audit telemetry, forensic disk or memory acquisition, packet capture analysis, production containment, or recovery was performed.

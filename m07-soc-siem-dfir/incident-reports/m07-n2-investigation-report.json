@@ -1,0 +1,43 @@
+{
+  "exercise": "M07 SOC N2 Investigation",
+  "classification": "SYNTHETIC LAB EVENTS - NOT A REAL INCIDENT",
+  "investigations": [
+    {
+      "case_id": "M07-SOC-001",
+      "finding": "Five simulated SSH authentication failures were emitted for the analyst account from TEST-NET source address 198.51.100.23.",
+      "correlation": {
+        "failed_attempts": 5,
+        "same_source": true,
+        "same_account": true
+      },
+      "impact_assessment": "Potential credential-guessing pattern in the simulation; no successful login or compromise evidence was generated.",
+      "containment_recommendation": "For a real incident, validate host authentication logs and source ownership before applying approved account or network containment."
+    },
+    {
+      "case_id": "M07-SOC-003",
+      "finding": "One simulated Kubernetes request attempted to get Secrets and returned code 403 for user unknown.",
+      "correlation": {
+        "matching_events": 1,
+        "resource": "secrets",
+        "verb": "get",
+        "response_code": 403
+      },
+      "impact_assessment": "The simulated request was denied; no successful Secret access or data disclosure is evidenced.",
+      "containment_recommendation": "For a real incident, validate API audit records and RBAC bindings before considering identity or access restrictions."
+    }
+  ],
+  "related_context": {
+    "simulated_sudo_events": 1,
+    "assessment": "The sudo event is separate context and does not establish a relationship to either high-severity case."
+  },
+  "evidence_review": {
+    "loki_simulated_events": 7,
+    "source": "m07-simulated-events-loki.json"
+  },
+  "limitations": [
+    "All examined events are synthetic Pod log messages.",
+    "No real host authentication or Kubernetes API audit telemetry was examined.",
+    "No successful compromise, lateral movement, persistence, or data exfiltration was demonstrated.",
+    "No containment action was executed."
+  ]
+}

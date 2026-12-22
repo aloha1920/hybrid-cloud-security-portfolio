@@ -1,0 +1,38 @@
+{
+  "exercise": "M07 SOC N1 Triage",
+  "classification": "SYNTHETIC LAB EVENTS",
+  "cases": [
+    {
+      "case_id": "M07-SOC-001",
+      "event": "SSH failed authentication",
+      "severity": "HIGH",
+      "observed_events": 5,
+      "n1_assessment": "Five repeated failures from the same simulated source IP against the analyst account.",
+      "decision": "ESCALATE_TO_N2",
+      "next_action": "Validate source, account context, and genuine host authentication logs."
+    },
+    {
+      "case_id": "M07-SOC-002",
+      "event": "Sudo command execution",
+      "severity": "MEDIUM",
+      "observed_events": 1,
+      "n1_assessment": "One simulated sudo command was observed.",
+      "decision": "REVIEW_AUTHORIZATION",
+      "next_action": "Verify user identity, command context, and approved change records."
+    },
+    {
+      "case_id": "M07-SOC-003",
+      "event": "Kubernetes unauthorized access",
+      "severity": "HIGH",
+      "observed_events": 1,
+      "n1_assessment": "One simulated request to read Secrets returned code 403.",
+      "decision": "ESCALATE_TO_N2",
+      "next_action": "Review identity, RBAC permissions, and real Kubernetes audit records."
+    }
+  ],
+  "limitations": [
+    "All events are synthetic.",
+    "No real compromise is established.",
+    "Real host authentication and Kubernetes audit logs are not validated."
+  ]
+}

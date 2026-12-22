@@ -1,0 +1,60 @@
+{
+  "title": "M07 Digital Evidence Manifest",
+  "classification": "SYNTHETIC LAB EVIDENCE",
+  "created_utc": "2026-12-22T07:45:40.055991+00:00",
+  "note": "Hashes establish file integrity from the time this manifest was created; they do not independently prove original source authenticity or prior chain of custody.",
+  "evidence": [
+    {
+      "evidence_id": "M07-EV-001",
+      "filename": "evidence/loki-query-validation.json",
+      "sha256": "bc85244db7c18cf7c1ca94c88e229985af4379c114f259416ba7e6506c78fa71",
+      "size_bytes": 7849,
+      "collection_method": "Local lab file inspection",
+      "integrity_status": "HASH_RECORDED"
+    },
+    {
+      "evidence_id": "M07-EV-002",
+      "filename": "evidence/m07-simulated-events-loki.json",
+      "sha256": "3706803ea532e3ff7492716e4072e4b7a76237047495e2d42e7596019c70bced",
+      "size_bytes": 4583,
+      "collection_method": "Local lab file inspection",
+      "integrity_status": "HASH_RECORDED"
+    },
+    {
+      "evidence_id": "M07-EV-003",
+      "filename": "evidence/m07-detection-validation.json",
+      "sha256": "41247ce2fa09b1afbe6abc697b66824834aa59b86f457a3fa09c6be14362a80e",
+      "size_bytes": 212,
+      "collection_method": "Local lab file inspection",
+      "integrity_status": "HASH_RECORDED"
+    },
+    {
+      "evidence_id": "M07-EV-004",
+      "filename": "incident-reports/m07-n1-triage-cases.json",
+      "sha256": "d6f4e6a8137a6d4498e8df7942e05aad7d19c861c8b7cb6fda566583682fc32e",
+      "size_bytes": 1362,
+      "collection_method": "Local lab file inspection",
+      "integrity_status": "HASH_RECORDED"
+    },
+    {
+      "evidence_id": "M07-EV-005",
+      "filename": "incident-reports/m07-n2-investigation-report.json",
+      "sha256": "684304fd0c3ac5a94a11f44ca776e1a3198016948da4649dd3e383264e2a958c",
+      "size_bytes": 1952,
+      "collection_method": "Local lab file inspection",
+      "integrity_status": "HASH_RECORDED"
+    }
+  ],
+  "chain_of_custody": {
+    "collection_context": "Local controlled M07 lab",
+    "collector": "Lab operator",
+    "collection_method": "Local file hashing and integrity verification",
+    "collection_time_utc": "2026-12-22T07:45:40.055991+00:00",
+    "storage_location": "m07-soc-siem-dfir/evidence/",
+    "access_control": "Local project workspace; access restricted by host account permissions",
+    "transfers": [],
+    "transfer_note": "No evidence transfer between custodians has been recorded.",
+    "integrity_verification": "SHA-256 verification passed for all five listed evidence files.",
+    "disposition": "Retain as synthetic training evidence in the project repository."
+  }
+}
