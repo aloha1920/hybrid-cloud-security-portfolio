@@ -1,0 +1,19 @@
+M11.02 Hybrid Cloud Infrastructure - Terraform Validation Evidence
+
+Environment:
+- Terraform: v1.17.3
+- Platform: linux_amd64
+- AWS provider: hashicorp/aws v5.100.0
+- Initialization: terraform init -backend=false -upgrade=false
+
+Validation:
+- terraform fmt -check -diff: PASS
+- terraform init: PASS
+- terraform validate: PASS
+
+Scope and limitations:
+- Static configuration validation only.
+- No terraform plan or apply executed in this evidence step.
+- No AWS resource was created, modified, or deleted.
+- No live AWS VPC or subnet state was validated.
+- M02 configuration uses existing-resource data sources and proposed subnet locals.
