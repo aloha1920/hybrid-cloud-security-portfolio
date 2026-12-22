@@ -1,0 +1,65 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a29c58-ecc9-7674-a78a-00d5a1e6cf4a",
+  "CreatedAt": "2026-12-22T07:03:23.20942596+01:00",
+  "ArtifactID": "sha256:5c32bf50c63a48c35ab13f68873c9523dbd9a4610ac7f6fe4d230cb5e2525417",
+  "ArtifactName": "hello-world:latest",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 11776,
+    "ImageID": "sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1",
+    "DiffIDs": [
+      "sha256:897b3f2a7c1bc2f3d02432f7892fe31c6272c521ad4d70257df624504a3238b4"
+    ],
+    "RepoTags": [
+      "hello-world:latest"
+    ],
+    "RepoDigests": [
+      "hello-world@sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1"
+    ],
+    "Reference": "hello-world:latest",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-03-23T21:33:59.562202219Z",
+      "history": [
+        {
+          "created": "2026-03-23T21:33:59Z",
+          "created_by": "COPY hello / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-03-23T21:33:59Z",
+          "created_by": "CMD [\"/hello\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:897b3f2a7c1bc2f3d02432f7892fe31c6272c521ad4d70257df624504a3238b4"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "/hello"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "WorkingDir": "/"
+      }
+    },
+    "Layers": [
+      {
+        "Size": 11776,
+        "Digest": "sha256:4f55086f7dd096d48b0e49be066971a8ed996521c2e190aa21b2435a847198b4",
+        "DiffID": "sha256:897b3f2a7c1bc2f3d02432f7892fe31c6272c521ad4d70257df624504a3238b4"
+      }
+    ]
+  }
+}
