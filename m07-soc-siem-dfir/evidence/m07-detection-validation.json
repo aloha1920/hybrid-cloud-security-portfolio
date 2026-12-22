@@ -1,0 +1,14 @@
+{
+  "SSH brute force": {
+    "status": "success",
+    "count": 5
+  },
+  "Sudo activity": {
+    "status": "success",
+    "count": 1
+  },
+  "Kubernetes unauthorized": {
+    "status": "success",
+    "count": 1
+  }
+}

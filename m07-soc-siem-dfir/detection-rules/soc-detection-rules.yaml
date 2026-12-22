@@ -1,0 +1,33 @@
+title: M07 SOC Detection Rules
+version: 1.1
+status: lab-validated-against-synthetic-events
+
+rules:
+  - id: M07-DET-001
+    title: SSH Brute Force Simulation
+    log_source: synthetic_kubernetes_pod_logs
+    severity: high
+    query: '{namespace="m07-soc-lab"} |= "event=ssh_failed"'
+    expected_matches: 5
+    threshold: 5
+    window: 5m
+    description: Find five simulated failed SSH authentication events.
+    response: Review the source IP and targeted account. Confirm the event source before escalation.
+
+  - id: M07-DET-002
+    title: Sudo Privilege Use Simulation
+    log_source: synthetic_kubernetes_pod_logs
+    severity: medium
+    query: '{namespace="m07-soc-lab"} |= "event=sudo_command"'
+    expected_matches: 1
+    description: Find a simulated sudo command event.
+    response: Review the user, command, and authorization context.
+
+  - id: M07-DET-003
+    title: Kubernetes Unauthorized Access Simulation
+    log_source: synthetic_kubernetes_pod_logs
+    severity: high
+    query: '{namespace="m07-soc-lab"} |= "event=k8s_unauthorized"'
+    expected_matches: 1
+    description: Find a simulated Kubernetes unauthorized-access event with code 403.
+    response: Review the identity, verb, resource, and response code. Validate against real audit logs before operational use.
