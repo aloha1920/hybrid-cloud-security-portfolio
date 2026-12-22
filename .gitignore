@@ -3,3 +3,20 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Terraform local working directories
+**/.terraform/*
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Keep Terraform dependency lock files tracked
+!.terraform.lock.hcl
+
+# Local backup files
+*.bak
