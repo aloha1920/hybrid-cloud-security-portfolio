@@ -1,0 +1,112 @@
+# Phase 2 – Residual Risk Register
+
+**Project:** Hybrid Cloud & Security Architect Portfolio M01–M11  
+**Review date:** 2026-12-22  
+**Review scope:** Evidence consolidation and residual-risk assessment  
+**Environment:** Local labs, WSL2, Docker and Kubernetes test environments  
+**Overall status:** Open – remediation and validation remain in progress
+
+---
+
+## 1. Purpose and assessment principles
+
+This register documents known limitations, residual risks and validation gaps
+identified during the Phase 2 evidence review.
+
+A successful local test does not automatically demonstrate production security.
+Architecture documentation does not establish implementation.
+A checksum verifies file integrity against its recorded digest, not the
+authenticity of the original evidence.
+
+No production deployment or modification of protected resources is authorized
+by this review.
+
+## 2. Residual risk register
+
+| ID | Module | Evidence / current result | Residual risk or limitation | Priority | Status |
+|---|---|---|---|---|---|
+| RR-01 | M01 | Terraform formatting, validation, plan and state backup checks passed. | Latest GitHub Actions execution has not been independently verified. State backup verification does not demonstrate full infrastructure recovery. | P2 | Open |
+| RR-02 | M02 | Terraform fmt, init, validate and plan passed. Plan indicated 21 additions, 0 changes and 0 destructions. | No Terraform apply was performed. No live AWS VPC or subnet deployment was validated. | P2 | Open |
+| RR-03 | M03 | Main evidence manifest 31/31 checksums passed; Network Policy manifest 14/14 passed. | Alpine 3.21.10 report records EOSL and vulnerabilities. BusyBox scan has no scan Results and is inconclusive. | P2 | Open |
+| RR-04 | M04 | Prometheus, Loki and Grafana validation artifacts are present. | Retention, alert delivery and resilience have not been established by the reviewed evidence. | P3 | Needs review |
+| RR-05 | M05 | Container scan reports for application and Mosquitto images are present. | Remaining vulnerabilities and remediation status require explicit review. | P2 | Open |
+| RR-06 | M06 | Image scan reports and CycloneDX SBOM are present. | Image provenance and remediation of remaining vulnerabilities require further validation. | P2 | Open |
+| RR-07 | M07 | Synthetic detection tests and chain-of-custody manifest are present. | Synthetic events do not establish production detection effectiveness. Hashes establish integrity since manifest creation, not source authenticity or a complete chain of custody. | P2 | Open |
+| RR-08 | M08 | RBAC tests passed 6/6. Four NetworkPolicy client-side dry-run checks passed. | Cluster CNI is kindnet; NetworkPolicy enforcement has not been verified. Traffic isolation has not been tested. | P1 | Open |
+| RR-09 | M09 | GPG AES-256 encrypted backup and SHA256 integrity checks passed. Three files were restored and compared. | Backup is local to WSL. Offsite and immutable storage, automated retention and host-loss recovery are not established. RPO 24h and RTO 4h have not been measured. | P1 | Open |
+| RR-10 | M10 | Anonymous MQTT connection was rejected. Architecture and assessment documentation are present. | MQTT ACL and TLS enforcement are not evidenced. No live OT/ICS or mobile application security test was performed. | P1 | Open |
+| RR-11 | M11 | Enterprise architecture and security design documentation are present. | Integrated design documentation does not establish a deployed or production-certified environment. | P3 | Open |
+
+## 3. Prioritized remediation actions
+
+### P1 – High priority
+
+- **RR-08 / M08:** Validate NetworkPolicy enforcement in an explicitly approved
+  test cluster using a CNI that supports NetworkPolicy. Perform controlled
+  ingress and egress tests and retain results.
+- **RR-09 / M09:** Define an approved offsite or immutable backup target.
+  Conduct a controlled recovery exercise and measure actual RPO and RTO.
+- **RR-10 / M10:** Validate MQTT ACL and TLS configuration in an isolated
+  test environment. Record the test scope and results. Plan separate OT/ICS
+  and mobile assessments.
+
+### P2 – Medium priority
+
+- **RR-01 / M01:** Verify the latest GitHub Actions run and document the
+  limits of the state recovery exercise.
+- **RR-02 / M02:** Keep the no-apply limitation explicit. Any AWS deployment
+  requires separate authorization and a reviewed change plan.
+- **RR-03 / M03:** Review the Alpine findings and resolve the inconclusive
+  BusyBox scan with a valid scan result.
+- **RR-05 / M05:** Review image findings, identify remediation or accepted
+  exceptions, and retain updated scan evidence.
+- **RR-06 / M06:** Document image provenance and vulnerability disposition.
+- **RR-07 / M07:** Improve evidence source identification, timestamps,
+  custody records and integrity verification.
+
+### P3 – Documentation and assurance
+
+- **RR-04 / M04:** Review monitoring retention, alert delivery and resilience
+  evidence.
+- **RR-11 / M11:** Maintain a clear distinction between architecture design,
+  lab validation and production implementation.
+
+## 4. Evidence integrity verification
+
+The following checksum verification results were recorded:
+
+| Evidence set | Result |
+|---|---:|
+| M03 main evidence manifest | 31/31 PASS |
+| M03 Network Policy manifest | 14/14 PASS |
+| Total recorded artifacts | 45/45 PASS |
+
+These results confirm that the checked files match the digests recorded in
+their respective manifests. They do not independently prove source authenticity.
+
+## 5. Scope and safety constraints
+
+- No production deployment is claimed.
+- No protected Docker containers, Kubernetes clusters or observability/SIEM
+  resources are to be modified as part of this documentation review.
+- No destructive cleanup or resource deletion is authorized.
+- Any future infrastructure change requires explicit authorization,
+  impact assessment and a reviewed execution plan.
+
+## 6. Closure criteria
+
+A risk may be marked **Verified** only when:
+
+1. The remediation has been implemented in an approved environment.
+2. The acceptance test has been executed and passed.
+3. Evidence has been retained and its integrity checked.
+4. Remaining limitations and exceptions have been documented.
+5. The result has been reviewed.
+
+Until these criteria are met, the risk remains Open or In Progress.
+
+---
+
+**Review conclusion:** This register consolidates known evidence and validation
+gaps for M01–M11. It is a working remediation document, not a production
+security certification or formal independent audit.
