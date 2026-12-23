@@ -260,11 +260,44 @@ These results demonstrate the tested cross-namespace ingress allow and
 deny behavior in the isolated single-node Calico environment. The timeout
 observation is consistent with policy denial but is not packet-level proof.
 
-## 8. Limitations and Residual Risks
+## 8. Cross-Namespace Egress Validation
+
+Additional cross-namespace egress tests were conducted in the isolated
+`m08-netpol-test` cluster using Calico v3.33.1 and Kubernetes v1.37.0.
+
+The client was located in `m08-netpol-cross-test`, and the destination
+was the `netpol-server` Service in `m08-netpol-lab`.
+
+The `cross-namespace-client-egress-deny` policy selected the test client
+and denied all egress traffic. The test observed DNS and HTTP timeouts,
+recorded as `DNS DENY OBSERVED` and `HTTP DENY OBSERVED`.
+
+The `cross-namespace-client-egress-allow` policy added narrowly scoped
+exceptions for:
+- UDP/TCP port 53 to CoreDNS Pods in `kube-system`.
+- TCP port 80 to Pods labelled `app=netpol-server` in `m08-netpol-lab`.
+
+The authorized test successfully resolved the cross-namespace Service
+name and retrieved the HTTP endpoint. The log recorded
+`DNS ALLOW PASS`, `HTTP ALLOW PASS`, and
+`CROSS-NAMESPACE EGRESS ALLOW PASS`.
+
+Evidence is retained in:
+`evidence/m08/cross-namespace-egress/`
+
+The evidence directory includes the policy and Job exports, client Pod
+details, DENY and ALLOW logs, and a SHA256 manifest. All five evidence
+files passed checksum verification.
+
+These results demonstrate the tested cross-namespace DNS and HTTP egress
+flows in the isolated single-node Calico environment. Timeout observations
+are consistent with policy denial but are not packet-level proof.
+
+## 9. Limitations and Residual Risks
 
 The following areas remain unvalidated:
 
-1. Cross-namespace egress behavior.
+1. Additional cross-namespace egress protocols and destinations.
 2. UDP and non-HTTP application traffic beyond the DNS tests.
 3. External network ingress and egress.
 4. Multi-node Calico enforcement.
@@ -275,7 +308,7 @@ The following areas remain unvalidated:
 The timeout results are consistent with NetworkPolicy enforcement, but do
 not independently prove the precise packet-drop mechanism.
 
-## 9. Conclusion
+## 10. Conclusion
 
 The isolated M08 validation demonstrated:
 
@@ -288,6 +321,9 @@ The isolated M08 validation demonstrated:
 - Successful DNS resolution and HTTP access through the restricted egress allowlist.
 - Successful cross-namespace HTTP access for the authorized Pod and
   observed denial for the unauthorized Pod.
+- Cross-namespace egress default-deny behavior observed for DNS and HTTP.
+- Cross-namespace DNS and HTTP access succeeded through the restricted
+  egress allowlist.
 
 **Overall assessment:** The tested ingress and selected egress NetworkPolicy
 scenarios passed in the isolated single-node Minikube environment.
@@ -296,7 +332,7 @@ This report records lab validation evidence only. It does not claim that
 all network security controls have been tested or that the configuration
 is production-certified.
 
-## 10. Safety and Scope
+## 11. Safety and Scope
 
 All validation workloads and NetworkPolicies were created in the
 isolated `m08-netpol-test` Minikube profile, across the

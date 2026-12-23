@@ -1,0 +1,178 @@
+apiVersion: v1
+items:
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"cross-namespace-egress-deny-test","namespace":"m08-netpol-cross-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"cross-namespace-client"}},"spec":{"containers":[{"args":["echo \"=== CROSS-NAMESPACE EGRESS DNS DENY TEST ===\"\nif nslookup netpol-server.m08-netpol-lab.svc.cluster.local 10.96.0.10; then\n  echo \"UNEXPECTED: DNS ALLOWED\"\nelse\n  echo \"DNS DENY OBSERVED\"\nfi\n\necho \"=== CROSS-NAMESPACE EGRESS HTTP DENY TEST ===\"\nif wget -T 5 -q -O /dev/null http://10.99.119.25/; then\n  echo \"UNEXPECTED: HTTP ALLOWED\"\nelse\n  echo \"HTTP DENY OBSERVED\"\nfi\n"],"command":["/bin/sh","-c"],"image":"busybox:1.36","name":"test"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-23T16:25:26Z"
+    generation: 1
+    labels:
+      app: cross-namespace-client
+      batch.kubernetes.io/controller-uid: 2c0a78e0-a3fb-4a11-91ad-bdd438dcfffd
+      batch.kubernetes.io/job-name: cross-namespace-egress-deny-test
+      controller-uid: 2c0a78e0-a3fb-4a11-91ad-bdd438dcfffd
+      job-name: cross-namespace-egress-deny-test
+    name: cross-namespace-egress-deny-test
+    namespace: m08-netpol-cross-test
+    resourceVersion: "12103"
+    uid: 2c0a78e0-a3fb-4a11-91ad-bdd438dcfffd
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 2c0a78e0-a3fb-4a11-91ad-bdd438dcfffd
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: cross-namespace-client
+          batch.kubernetes.io/controller-uid: 2c0a78e0-a3fb-4a11-91ad-bdd438dcfffd
+          batch.kubernetes.io/job-name: cross-namespace-egress-deny-test
+          controller-uid: 2c0a78e0-a3fb-4a11-91ad-bdd438dcfffd
+          job-name: cross-namespace-egress-deny-test
+      spec:
+        containers:
+        - args:
+          - |
+            echo "=== CROSS-NAMESPACE EGRESS DNS DENY TEST ==="
+            if nslookup netpol-server.m08-netpol-lab.svc.cluster.local 10.96.0.10; then
+              echo "UNEXPECTED: DNS ALLOWED"
+            else
+              echo "DNS DENY OBSERVED"
+            fi
+
+            echo "=== CROSS-NAMESPACE EGRESS HTTP DENY TEST ==="
+            if wget -T 5 -q -O /dev/null http://10.99.119.25/; then
+              echo "UNEXPECTED: HTTP ALLOWED"
+            else
+              echo "HTTP DENY OBSERVED"
+            fi
+          command:
+          - /bin/sh
+          - -c
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: test
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-23T16:25:39Z"
+    conditions:
+    - lastProbeTime: "2026-12-23T16:25:39Z"
+      lastTransitionTime: "2026-12-23T16:25:39Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-23T16:25:39Z"
+      lastTransitionTime: "2026-12-23T16:25:39Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-23T16:25:26Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"cross-namespace-egress-allow-test","namespace":"m08-netpol-cross-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"cross-namespace-client"}},"spec":{"containers":[{"args":["set -e\necho \"=== CROSS-NAMESPACE EGRESS DNS ALLOW TEST ===\"\nnslookup netpol-server.m08-netpol-lab.svc.cluster.local 10.96.0.10\necho \"DNS ALLOW PASS\"\n\necho \"=== CROSS-NAMESPACE EGRESS HTTP ALLOW TEST ===\"\nwget -T 10 -q -O /dev/null http://10.99.119.25/\necho \"HTTP ALLOW PASS\"\n\necho \"CROSS-NAMESPACE EGRESS ALLOW PASS\"\n"],"command":["/bin/sh","-c"],"image":"busybox:1.36","name":"test"}],"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-23T16:30:48Z"
+    generation: 1
+    labels:
+      app: cross-namespace-client
+      batch.kubernetes.io/controller-uid: 6052b152-6bc9-439f-8335-008dbd0419ab
+      batch.kubernetes.io/job-name: cross-namespace-egress-allow-test
+      controller-uid: 6052b152-6bc9-439f-8335-008dbd0419ab
+      job-name: cross-namespace-egress-allow-test
+    name: cross-namespace-egress-allow-test
+    namespace: m08-netpol-cross-test
+    resourceVersion: "12570"
+    uid: 6052b152-6bc9-439f-8335-008dbd0419ab
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 6052b152-6bc9-439f-8335-008dbd0419ab
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: cross-namespace-client
+          batch.kubernetes.io/controller-uid: 6052b152-6bc9-439f-8335-008dbd0419ab
+          batch.kubernetes.io/job-name: cross-namespace-egress-allow-test
+          controller-uid: 6052b152-6bc9-439f-8335-008dbd0419ab
+          job-name: cross-namespace-egress-allow-test
+      spec:
+        containers:
+        - args:
+          - |
+            set -e
+            echo "=== CROSS-NAMESPACE EGRESS DNS ALLOW TEST ==="
+            nslookup netpol-server.m08-netpol-lab.svc.cluster.local 10.96.0.10
+            echo "DNS ALLOW PASS"
+
+            echo "=== CROSS-NAMESPACE EGRESS HTTP ALLOW TEST ==="
+            wget -T 10 -q -O /dev/null http://10.99.119.25/
+            echo "HTTP ALLOW PASS"
+
+            echo "CROSS-NAMESPACE EGRESS ALLOW PASS"
+          command:
+          - /bin/sh
+          - -c
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: test
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-23T16:30:51Z"
+    conditions:
+    - lastProbeTime: "2026-12-23T16:30:51Z"
+      lastTransitionTime: "2026-12-23T16:30:51Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-23T16:30:51Z"
+      lastTransitionTime: "2026-12-23T16:30:51Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-23T16:30:48Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+kind: List
+metadata:
+  resourceVersion: ""

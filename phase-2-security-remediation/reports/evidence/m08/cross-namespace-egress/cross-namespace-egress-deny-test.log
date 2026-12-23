@@ -1,0 +1,7 @@
+=== CROSS-NAMESPACE EGRESS DNS DENY TEST ===
+;; connection timed out; no servers could be reached
+
+DNS DENY OBSERVED
+=== CROSS-NAMESPACE EGRESS HTTP DENY TEST ===
+wget: download timed out
+HTTP DENY OBSERVED
