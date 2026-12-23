@@ -1,12 +1,19 @@
 # M08 — NetworkPolicy Enforcement Validation Report
 
 **Project:** Hybrid Cloud & Security Architect Portfolio
+
 **Phase:** Phase 2 — Security Remediation & Validation
+
 **Validation date:** 23 December 2026
+
 **Environment:** Isolated Minikube profile `m08-netpol-test`
+
 **Namespace:** `m08-netpol-lab`
+
 **CNI:** Calico v3.33.1
+
 **Kubernetes:** v1.37.0
+
 
 ## 1. Executive Summary
 
