@@ -1,0 +1,203 @@
+# M08 — NetworkPolicy Enforcement Validation Report
+
+**Project:** Hybrid Cloud & Security Architect Portfolio
+**Phase:** Phase 2 — Security Remediation & Validation
+**Validation date:** 23 December 2026
+**Environment:** Isolated Minikube profile `m08-netpol-test`
+**Namespace:** `m08-netpol-lab`
+**CNI:** Calico v3.33.1
+**Kubernetes:** v1.37.0
+
+## 1. Executive Summary
+
+NetworkPolicy enforcement was tested in an isolated Minikube cluster using Calico.
+
+The validation covered:
+- DNS resolution and baseline HTTP connectivity.
+- Default-deny ingress behavior.
+- Explicit HTTP ingress allowance for authorized clients.
+- Ingress restriction for clients without the authorized label.
+
+The observed results are consistent with successful Calico NetworkPolicy enforcement for the tested ingress scenarios.
+
+This validation is limited to the isolated test environment. It does not constitute production certification or comprehensive network security assurance.
+
+## 2. Test Environment
+
+| Component | Configuration |
+|---|---|
+| Minikube profile | `m08-netpol-test` |
+| Driver | Docker |
+| Kubernetes | v1.37.0 |
+| Node | `m08-netpol-test` |
+| CNI | Calico v3.33.1 |
+| Namespace | `m08-netpol-lab` |
+| Server image | `nginx:1.27-alpine` |
+| Test client image | `busybox:1.36` |
+| Server Service | `netpol-server` |
+| Service IP | `10.99.119.25:80` |
+
+The existing Minikube profile and protected workloads were not used for these tests.
+
+## 3. NetworkPolicy Configuration
+
+### 3.1 Default-deny ingress
+
+Policy: `netpol-server-default-deny`
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: netpol-server-default-deny
+  namespace: m08-netpol-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: netpol-server
+  policyTypes:
+    - Ingress
+```
+
+This policy selects server pods with label `app=netpol-server` and isolates them for ingress traffic. It does not affect egress.
+
+### 3.2 Authorized-client ingress allowance
+
+Policy: `netpol-server-allow-client`
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: netpol-server-allow-client
+  namespace: m08-netpol-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: netpol-server
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: netpol-client
+      ports:
+        - protocol: TCP
+          port: 80
+```
+
+This policy allows TCP port 80 ingress from pods in the same namespace carrying the label `app=netpol-client`.
+
+Kubernetes NetworkPolicies are additive: the explicit allow rule permits the selected traffic while other ingress traffic remains denied by the combined policy set.
+
+## 4. Validation Results
+
+| Test | Observed result | Status |
+|---|---|---|
+| CoreDNS availability | 2 CoreDNS pods Running | PASS |
+| DNS Service | `kube-dns` Service and endpoints present | PASS |
+| Baseline DNS/HTTP | Job completed; exit code 0 | PASS |
+| Baseline HTTP by Service IP | Job completed successfully | PASS |
+| Default-deny ingress | HTTP request timed out; exit code 1 | PASS* |
+| Authorized client | Job Complete; exit code 0 | PASS |
+| Unauthorized client | HTTP request timed out; exit code 1 | PASS* |
+
+`PASS*` indicates that the observed timeout is consistent with the intended NetworkPolicy denial. The test did not independently capture a packet-level drop or Calico flow-log event.
+
+### 4.1 Baseline
+
+Before applying NetworkPolicies, the HTTP request to the server Service succeeded.
+
+The DNS baseline Job `baseline-dns-v2` completed successfully and returned exit code `0`.
+
+### 4.2 Default-deny test
+
+After applying `netpol-server-default-deny`, the test client attempted an HTTP request to:
+
+`http://10.99.119.25:80`
+
+Observed container log:
+
+```text
+wget: download timed out
+```
+
+Exit code: `1`.
+
+This result is consistent with ingress traffic being denied.
+
+### 4.3 Authorized-client test
+
+After applying `netpol-server-allow-client`, a Job labelled `app=netpol-client` attempted HTTP access to the server.
+
+Observed result:
+- Job: `netpol-allow-test`
+- Status: `Complete`
+- Exit code: `0`
+
+This confirms successful HTTP access for the authorized client under the tested policy configuration.
+
+### 4.4 Unauthorized-client test
+
+A separate Job labelled `app=unauthorized-client` attempted HTTP access to the same Service.
+
+Observed container log:
+
+```text
+wget: download timed out
+```
+
+Exit code: `1`.
+
+This result is consistent with the allow policy restricting ingress to the authorized client label.
+
+## 5. Evidence Summary
+
+The following command outputs were observed during validation:
+
+- CoreDNS pods and `kube-dns` Service/endpoints.
+- NetworkPolicy descriptions and policy listing.
+- Baseline Job completion and exit code.
+- Default-deny test Pod state, exit code and container log.
+- Authorized-client Job completion and exit code.
+- Unauthorized-client Job state, exit code and container log.
+
+The test workloads and policies remain in the isolated namespace as validation artifacts at the time of this report.
+
+## 6. Limitations and Residual Risks
+
+The following areas were not validated:
+
+1. Egress NetworkPolicy enforcement.
+2. UDP and non-HTTP application traffic.
+3. Cross-namespace ingress behavior.
+4. External network ingress and egress.
+5. Multi-node Calico enforcement.
+6. Long-duration policy behavior and resilience.
+7. Production cluster behavior and operational monitoring.
+8. Packet-level evidence or independent Calico flow-log confirmation.
+
+The timeout results are consistent with NetworkPolicy enforcement, but do not independently prove the precise packet-drop mechanism.
+
+## 7. Conclusion
+
+The isolated M08 validation demonstrated:
+
+- Working Calico CNI installation.
+- Working CoreDNS and baseline Service connectivity.
+- Default-deny ingress behavior consistent with policy enforcement.
+- Successful HTTP access for the explicitly authorized client.
+- Failed HTTP access for a client without the authorized label.
+
+**Overall assessment:** The tested ingress NetworkPolicy scenarios passed in the isolated Minikube environment.
+
+This report records lab validation evidence only. It does not claim that all network security controls have been tested or that the configuration is production-certified.
+
+## 8. Safety and Scope
+
+All validation workloads and NetworkPolicies were created in:
+
+`m08-netpol-test` / `m08-netpol-lab`
+
+No production deployment was performed as part of this validation. The existing protected Minikube profile and unrelated workloads were outside the intended test scope.
