@@ -32,7 +32,7 @@ by this review.
 | RR-05 | M05 | Container scan reports for application and Mosquitto images are present. | Remaining vulnerabilities and remediation status require explicit review. | P2 | Open |
 | RR-06 | M06 | Image scan reports and CycloneDX SBOM are present. | Image provenance and remediation of remaining vulnerabilities require further validation. | P2 | Open |
 | RR-07 | M07 | Synthetic detection tests and chain-of-custody manifest are present. | Synthetic events do not establish production detection effectiveness. Hashes establish integrity since manifest creation, not source authenticity or a complete chain of custody. | P2 | Open |
-| RR-08 | M08 | RBAC tests passed 6/6 and four NetworkPolicy client-side dry-run checks passed. Isolated single-node Minikube validation using Calico v3.33.1 and Kubernetes v1.37.0 demonstrated ingress allow/deny behavior and egress baseline connectivity, default-deny DNS/HTTP egress denial, and successful DNS/HTTP access through restricted allow rules. Evidence: `m08-networkpolicy-enforcement-validation.md` and `evidence/m08/m08-egress-networkpolicies.yaml`. | Cross-namespace and multi-node enforcement, additional egress protocols/destinations, packet-level evidence and production validation remain outstanding. Timeout observations are consistent with policy denial but do not independently prove the packet-drop mechanism. | P1 | Open |
+| RR-08 | M08 | RBAC tests passed 6/6 and four NetworkPolicy client-side dry-run checks passed. Isolated single-node Minikube validation using Calico v3.33.1 and Kubernetes v1.37.0 demonstrated same-namespace ingress allow/deny, DNS/HTTP egress default-deny and restricted allowlist behavior, and cross-namespace ingress allow/deny. Cross-namespace authorized access returned the NGINX HTTP page; the unauthorized client timed out. Evidence: `m08-networkpolicy-enforcement-validation.md`, `evidence/m08/m08-egress-networkpolicies.yaml`, and `evidence/m08/cross-namespace/` including its five-file SHA256 manifest. | Cross-namespace egress, multi-node enforcement, additional egress protocols/destinations, packet-level evidence and production validation remain outstanding. Timeout observations are consistent with policy denial but do not independently prove the packet-drop mechanism. | P1 | Open |
 | RR-09 | M09 | GPG AES-256 encrypted backup and SHA256 integrity checks passed. Three files were restored and compared. | Backup is local to WSL. Offsite and immutable storage, automated retention and host-loss recovery are not established. RPO 24h and RTO 4h have not been measured. | P1 | Open |
 | RR-10 | M10 | Anonymous MQTT connection was rejected. Architecture and assessment documentation are present. | MQTT ACL and TLS enforcement are not evidenced. No live OT/ICS or mobile application security test was performed. | P1 | Open |
 | RR-11 | M11 | Enterprise architecture and security design documentation are present. | Integrated design documentation does not establish a deployed or production-certified environment. | P3 | Open |
@@ -41,12 +41,13 @@ by this review.
 
 ### P1 – High priority
 
-- **RR-08 / M08:** Ingress and selected DNS/HTTP egress flows were validated
-  in an explicitly approved isolated single-node Calico test cluster.
-  Retain the validation report and configuration evidence. Perform
-  cross-namespace, multi-node and additional egress protocol/destination
-  tests before considering closure. Production enforcement remains outside
-  the validated scope.
+- **RR-08 / M08:** Same-namespace ingress, selected DNS/HTTP egress,
+  and cross-namespace ingress allow/deny flows were validated in an
+  explicitly approved isolated single-node Calico test cluster. Retain
+  the validation report and evidence. Perform cross-namespace egress,
+  multi-node and additional egress protocol/destination tests before
+  considering closure. Production enforcement remains outside the
+  validated scope.
 - **RR-09 / M09:** Define an approved offsite or immutable backup target.
   Conduct a controlled recovery exercise and measure actual RPO and RTO.
 - **RR-10 / M10:** Validate MQTT ACL and TLS configuration in an isolated

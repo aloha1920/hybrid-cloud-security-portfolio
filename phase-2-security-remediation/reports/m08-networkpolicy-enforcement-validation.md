@@ -216,11 +216,55 @@ These results demonstrate enforcement for the tested DNS and HTTP flows
 in the isolated single-node Calico environment. They do not establish
 enforcement for all egress protocols or destinations.
 
-## 7. Limitations and Residual Risks
+## 7. Cross-Namespace Ingress Validation
 
-The following areas were not validated:
+Additional cross-namespace ingress tests were conducted in the isolated
+`m08-netpol-test` cluster using Calico v3.33.1 and Kubernetes v1.37.0.
 
-1. Cross-namespace ingress and egress behavior.
+The test client namespace was `m08-netpol-cross-test`, with the label
+`purpose=m08-cross-namespace-validation`. The server was the
+`netpol-server` workload in `m08-netpol-lab`.
+
+The NetworkPolicy `netpol-server-allow-cross-namespace-client` permits
+TCP/80 ingress only from Pods matching `app=cross-namespace-client`
+in a namespace matching the stated namespace label. The namespace
+selector and pod selector are combined in the same `from` item.
+
+### Authorized cross-namespace client
+
+- Job: `cross-namespace-allow-test-v2`.
+- Pod label: `app=cross-namespace-client`.
+- DNS resolved `netpol-server.m08-netpol-lab.svc.cluster.local`
+  to `10.99.119.25`.
+- HTTP returned the NGINX welcome page.
+- Log result: `CROSS-NAMESPACE ALLOW PASS`.
+
+### Unauthorized cross-namespace client
+
+- Job: `cross-namespace-deny-test`.
+- Pod label: `app=unauthorized-client`.
+- HTTP request timed out.
+- Log result: `CROSS-NAMESPACE DENY OBSERVED`.
+
+The earlier `cross-namespace-allow-test` Job used a different Pod label
+and is not treated as a valid authorized-client test. The corrected
+`cross-namespace-allow-test-v2` Job matched the policy selector and passed.
+
+Evidence is retained under
+`evidence/m08/cross-namespace/`, including the NetworkPolicy export,
+Job definitions/status, Pod labels, and authorized/unauthorized test logs.
+The `SHA256SUMS` manifest verification returned `OK` for all five evidence
+files.
+
+These results demonstrate the tested cross-namespace ingress allow and
+deny behavior in the isolated single-node Calico environment. The timeout
+observation is consistent with policy denial but is not packet-level proof.
+
+## 8. Limitations and Residual Risks
+
+The following areas remain unvalidated:
+
+1. Cross-namespace egress behavior.
 2. UDP and non-HTTP application traffic beyond the DNS tests.
 3. External network ingress and egress.
 4. Multi-node Calico enforcement.
@@ -228,28 +272,36 @@ The following areas were not validated:
 6. Production cluster behavior and operational monitoring.
 7. Packet-level evidence or independent Calico flow-log confirmation.
 
-The timeout results are consistent with NetworkPolicy enforcement, but do not independently prove the precise packet-drop mechanism.
+The timeout results are consistent with NetworkPolicy enforcement, but do
+not independently prove the precise packet-drop mechanism.
 
-## 8. Conclusion
+## 9. Conclusion
 
 The isolated M08 validation demonstrated:
 
 - Working Calico CNI installation.
 - Working CoreDNS and baseline Service connectivity.
 - Default-deny ingress behavior consistent with policy enforcement.
-- Successful HTTP access for the explicitly authorized client.
+- Successful HTTP access for the explicitly authorized same-namespace client.
 - Failed HTTP access for a client without the authorized label.
 - Default-deny egress behavior observed for DNS and HTTP tests.
 - Successful DNS resolution and HTTP access through the restricted egress allowlist.
+- Successful cross-namespace HTTP access for the authorized Pod and
+  observed denial for the unauthorized Pod.
 
-**Overall assessment:** The tested ingress and egress NetworkPolicy scenarios passed in the isolated single-node Minikube environment.
+**Overall assessment:** The tested ingress and selected egress NetworkPolicy
+scenarios passed in the isolated single-node Minikube environment.
 
-This report records lab validation evidence only. It does not claim that all network security controls have been tested or that the configuration is production-certified.
+This report records lab validation evidence only. It does not claim that
+all network security controls have been tested or that the configuration
+is production-certified.
 
-## 9. Safety and Scope
+## 10. Safety and Scope
 
-All validation workloads and NetworkPolicies were created in:
+All validation workloads and NetworkPolicies were created in the
+isolated `m08-netpol-test` Minikube profile, across the
+`m08-netpol-lab` and `m08-netpol-cross-test` namespaces.
 
-`m08-netpol-test` / `m08-netpol-lab`
-
-No production deployment was performed as part of this validation. The existing protected Minikube profile and unrelated workloads were outside the intended test scope.
+No production deployment was performed as part of this validation. The
+existing protected Minikube profile and unrelated workloads were outside
+the intended test scope.
