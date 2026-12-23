@@ -32,7 +32,7 @@ by this review.
 | RR-05 | M05 | Container scan reports for application and Mosquitto images are present. | Remaining vulnerabilities and remediation status require explicit review. | P2 | Open |
 | RR-06 | M06 | Image scan reports and CycloneDX SBOM are present. | Image provenance and remediation of remaining vulnerabilities require further validation. | P2 | Open |
 | RR-07 | M07 | Synthetic detection tests and chain-of-custody manifest are present. | Synthetic events do not establish production detection effectiveness. Hashes establish integrity since manifest creation, not source authenticity or a complete chain of custody. | P2 | Open |
-| RR-08 | M08 | RBAC tests passed 6/6. Four NetworkPolicy client-side dry-run checks passed. | Cluster CNI is kindnet; NetworkPolicy enforcement has not been verified. Traffic isolation has not been tested. | P1 | Open |
+| RR-08 | M08 | RBAC tests passed 6/6 and four NetworkPolicy client-side dry-run checks passed. Additional isolated Minikube validation using Calico v3.33.1 and Kubernetes v1.37.0 demonstrated DNS and baseline HTTP connectivity, default-deny ingress behavior, successful authorized-client HTTP access (exit 0), and unauthorized-client HTTP timeout (exit 1). Evidence: `m08-networkpolicy-enforcement-validation.md`. | Egress, cross-namespace and multi-node enforcement remain untested. Timeout results are consistent with ingress denial but packet-level evidence and production validation are not established. | P1 | Open |
 | RR-09 | M09 | GPG AES-256 encrypted backup and SHA256 integrity checks passed. Three files were restored and compared. | Backup is local to WSL. Offsite and immutable storage, automated retention and host-loss recovery are not established. RPO 24h and RTO 4h have not been measured. | P1 | Open |
 | RR-10 | M10 | Anonymous MQTT connection was rejected. Architecture and assessment documentation are present. | MQTT ACL and TLS enforcement are not evidenced. No live OT/ICS or mobile application security test was performed. | P1 | Open |
 | RR-11 | M11 | Enterprise architecture and security design documentation are present. | Integrated design documentation does not establish a deployed or production-certified environment. | P3 | Open |
@@ -41,9 +41,10 @@ by this review.
 
 ### P1 – High priority
 
-- **RR-08 / M08:** Validate NetworkPolicy enforcement in an explicitly approved
-  test cluster using a CNI that supports NetworkPolicy. Perform controlled
-  ingress and egress tests and retain results.
+- **RR-08 / M08:** Ingress enforcement was validated in an explicitly approved
+  isolated Calico test cluster. Retain the validation report and perform
+  controlled egress, cross-namespace and multi-node tests before considering
+  closure. Production enforcement remains outside the validated scope.
 - **RR-09 / M09:** Define an approved offsite or immutable backup target.
   Conduct a controlled recovery exercise and measure actual RPO and RTO.
 - **RR-10 / M10:** Validate MQTT ACL and TLS configuration in an isolated
