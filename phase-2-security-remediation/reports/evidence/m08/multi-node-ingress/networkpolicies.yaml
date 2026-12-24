@@ -1,0 +1,49 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"multinode-server-allow-client","namespace":"m08-multinode-test"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"multinode-client"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"multinode-server"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-24T04:39:48Z"
+    generation: 1
+    name: multinode-server-allow-client
+    namespace: m08-multinode-test
+    resourceVersion: "20236"
+    uid: 2420bd6b-8cfa-40e0-9315-cd679e3e440f
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: multinode-client
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: multinode-server
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"multinode-server-default-deny","namespace":"m08-multinode-test"},"spec":{"ingress":[],"podSelector":{"matchLabels":{"app":"multinode-server"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-24T04:39:01Z"
+    generation: 1
+    name: multinode-server-default-deny
+    namespace: m08-multinode-test
+    resourceVersion: "20138"
+    uid: 086cb367-f5ab-4162-81cc-1107ff9b6a17
+  spec:
+    podSelector:
+      matchLabels:
+        app: multinode-server
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

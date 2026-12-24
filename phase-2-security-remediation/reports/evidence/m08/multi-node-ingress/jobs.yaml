@@ -1,0 +1,341 @@
+apiVersion: v1
+items:
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-allow-test","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"multinode-client"}},"spec":{"containers":[{"command":["sh","-c","echo \"Testing cross-node HTTP allow...\"\nif wget -T 10 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local; then\n  echo \"MULTINODE ALLOW PASS\"\nelse\n  echo \"MULTINODE ALLOW FAIL\"\n  exit 1\nfi\n"],"image":"busybox:1.36","name":"client"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T04:39:56Z"
+    generation: 1
+    labels:
+      app: multinode-client
+      batch.kubernetes.io/controller-uid: d273f3fd-70aa-441a-af2b-38d1dd805386
+      batch.kubernetes.io/job-name: multinode-allow-test
+      controller-uid: d273f3fd-70aa-441a-af2b-38d1dd805386
+      job-name: multinode-allow-test
+    name: multinode-allow-test
+    namespace: m08-multinode-test
+    resourceVersion: "20279"
+    uid: d273f3fd-70aa-441a-af2b-38d1dd805386
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: d273f3fd-70aa-441a-af2b-38d1dd805386
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: multinode-client
+          batch.kubernetes.io/controller-uid: d273f3fd-70aa-441a-af2b-38d1dd805386
+          batch.kubernetes.io/job-name: multinode-allow-test
+          controller-uid: d273f3fd-70aa-441a-af2b-38d1dd805386
+          job-name: multinode-allow-test
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Testing cross-node HTTP allow..."
+            if wget -T 10 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local; then
+              echo "MULTINODE ALLOW PASS"
+            else
+              echo "MULTINODE ALLOW FAIL"
+              exit 1
+            fi
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: client
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T04:39:59Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T04:39:59Z"
+      lastTransitionTime: "2026-12-24T04:39:59Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T04:39:59Z"
+      lastTransitionTime: "2026-12-24T04:39:59Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T04:39:56Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-baseline-test","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"multinode-client"}},"spec":{"containers":[{"command":["sh","-c","echo \"Testing cross-node HTTP connectivity...\"\nwget -T 10 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local\nRESULT=$?\nif [ \"$RESULT\" -eq 0 ]; then\n  echo \"MULTINODE BASELINE PASS\"\nelse\n  echo \"MULTINODE BASELINE FAIL\"\n  exit 1\nfi\n"],"image":"busybox:1.36","name":"client"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T04:37:41Z"
+    generation: 1
+    labels:
+      app: multinode-client
+      batch.kubernetes.io/controller-uid: d463b85c-da46-4ae1-b2a9-292c0f24cfc0
+      batch.kubernetes.io/job-name: multinode-baseline-test
+      controller-uid: d463b85c-da46-4ae1-b2a9-292c0f24cfc0
+      job-name: multinode-baseline-test
+    name: multinode-baseline-test
+    namespace: m08-multinode-test
+    resourceVersion: "20016"
+    uid: d463b85c-da46-4ae1-b2a9-292c0f24cfc0
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: d463b85c-da46-4ae1-b2a9-292c0f24cfc0
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: multinode-client
+          batch.kubernetes.io/controller-uid: d463b85c-da46-4ae1-b2a9-292c0f24cfc0
+          batch.kubernetes.io/job-name: multinode-baseline-test
+          controller-uid: d463b85c-da46-4ae1-b2a9-292c0f24cfc0
+          job-name: multinode-baseline-test
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Testing cross-node HTTP connectivity..."
+            wget -T 10 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local
+            RESULT=$?
+            if [ "$RESULT" -eq 0 ]; then
+              echo "MULTINODE BASELINE PASS"
+            else
+              echo "MULTINODE BASELINE FAIL"
+              exit 1
+            fi
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: client
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T04:37:44Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T04:37:44Z"
+      lastTransitionTime: "2026-12-24T04:37:44Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T04:37:44Z"
+      lastTransitionTime: "2026-12-24T04:37:44Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T04:37:41Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-deny-test","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"multinode-client"}},"spec":{"containers":[{"command":["sh","-c","echo \"Testing cross-node HTTP deny...\"\nif wget -T 8 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local; then\n  echo \"MULTINODE DENY TEST FAIL: HTTP unexpectedly allowed\"\n  exit 1\nelse\n  echo \"MULTINODE DENY OBSERVED\"\n  exit 0\nfi\n"],"image":"busybox:1.36","name":"client"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T04:39:08Z"
+    generation: 1
+    labels:
+      app: multinode-client
+      batch.kubernetes.io/controller-uid: da6b458c-5d69-497c-a203-e514a8ce5e14
+      batch.kubernetes.io/job-name: multinode-deny-test
+      controller-uid: da6b458c-5d69-497c-a203-e514a8ce5e14
+      job-name: multinode-deny-test
+    name: multinode-deny-test
+    namespace: m08-multinode-test
+    resourceVersion: "20191"
+    uid: da6b458c-5d69-497c-a203-e514a8ce5e14
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: da6b458c-5d69-497c-a203-e514a8ce5e14
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: multinode-client
+          batch.kubernetes.io/controller-uid: da6b458c-5d69-497c-a203-e514a8ce5e14
+          batch.kubernetes.io/job-name: multinode-deny-test
+          controller-uid: da6b458c-5d69-497c-a203-e514a8ce5e14
+          job-name: multinode-deny-test
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Testing cross-node HTTP deny..."
+            if wget -T 8 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local; then
+              echo "MULTINODE DENY TEST FAIL: HTTP unexpectedly allowed"
+              exit 1
+            else
+              echo "MULTINODE DENY OBSERVED"
+              exit 0
+            fi
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: client
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T04:39:19Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T04:39:19Z"
+      lastTransitionTime: "2026-12-24T04:39:19Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T04:39:19Z"
+      lastTransitionTime: "2026-12-24T04:39:19Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T04:39:08Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-unauthorized-test","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"unauthorized-client"}},"spec":{"containers":[{"command":["sh","-c","echo \"Testing unauthorized cross-node HTTP...\"\nif wget -T 8 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local; then\n  echo \"UNAUTHORIZED TEST FAIL\"\n  exit 1\nelse\n  echo \"MULTINODE UNAUTHORIZED DENY OBSERVED\"\n  exit 0\nfi\n"],"image":"busybox:1.36","name":"client"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T04:41:17Z"
+    generation: 1
+    labels:
+      app: unauthorized-client
+      batch.kubernetes.io/controller-uid: 97bbb46e-a8d9-4304-a761-79d2f26b49a2
+      batch.kubernetes.io/job-name: multinode-unauthorized-test
+      controller-uid: 97bbb46e-a8d9-4304-a761-79d2f26b49a2
+      job-name: multinode-unauthorized-test
+    name: multinode-unauthorized-test
+    namespace: m08-multinode-test
+    resourceVersion: "20439"
+    uid: 97bbb46e-a8d9-4304-a761-79d2f26b49a2
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 97bbb46e-a8d9-4304-a761-79d2f26b49a2
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: unauthorized-client
+          batch.kubernetes.io/controller-uid: 97bbb46e-a8d9-4304-a761-79d2f26b49a2
+          batch.kubernetes.io/job-name: multinode-unauthorized-test
+          controller-uid: 97bbb46e-a8d9-4304-a761-79d2f26b49a2
+          job-name: multinode-unauthorized-test
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Testing unauthorized cross-node HTTP..."
+            if wget -T 8 -qO- http://multinode-server.m08-multinode-test.svc.cluster.local; then
+              echo "UNAUTHORIZED TEST FAIL"
+              exit 1
+            else
+              echo "MULTINODE UNAUTHORIZED DENY OBSERVED"
+              exit 0
+            fi
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: client
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T04:41:29Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T04:41:29Z"
+      lastTransitionTime: "2026-12-24T04:41:29Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T04:41:29Z"
+      lastTransitionTime: "2026-12-24T04:41:29Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T04:41:17Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+kind: List
+metadata:
+  resourceVersion: ""

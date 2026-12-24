@@ -1,0 +1,6 @@
+NAME                                READY   STATUS      RESTARTS   AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+multinode-allow-test-lfnsj          0/1     Completed   0          2m11s   10.244.0.181   m08-netpol-test       <none>           <none>
+multinode-baseline-test-chbdg       0/1     Completed   0          4m26s   10.244.0.179   m08-netpol-test       <none>           <none>
+multinode-deny-test-vfp5h           0/1     Completed   0          2m59s   10.244.0.180   m08-netpol-test       <none>           <none>
+multinode-server-6fc59f5c86-wbkzp   1/1     Running     0          4m46s   10.244.0.194   m08-netpol-test-m02   <none>           <none>
+multinode-unauthorized-test-mhj5n   0/1     Completed   0          50s     10.244.0.182   m08-netpol-test       <none>           <none>
