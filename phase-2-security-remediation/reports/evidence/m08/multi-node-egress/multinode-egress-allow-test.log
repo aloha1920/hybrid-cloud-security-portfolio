@@ -1,0 +1,11 @@
+Testing allowed DNS...
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	multinode-server.m08-multinode-test.svc.cluster.local
+Address: 10.111.13.154
+
+
+MULTINODE EGRESS DNS ALLOW PASS
+Testing allowed cross-node HTTP...
+MULTINODE EGRESS HTTP ALLOW PASS

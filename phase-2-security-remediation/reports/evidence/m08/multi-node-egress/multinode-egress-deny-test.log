@@ -1,0 +1,7 @@
+Testing DNS egress denial...
+;; connection timed out; no servers could be reached
+
+MULTINODE EGRESS DNS DENY OBSERVED
+Testing direct cross-node HTTP egress denial...
+wget: download timed out
+MULTINODE EGRESS HTTP DENY OBSERVED

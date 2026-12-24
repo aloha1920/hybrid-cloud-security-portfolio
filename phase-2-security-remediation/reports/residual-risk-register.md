@@ -32,7 +32,7 @@ by this review.
 | RR-05 | M05 | Container scan reports for application and Mosquitto images are present. | Remaining vulnerabilities and remediation status require explicit review. | P2 | Open |
 | RR-06 | M06 | Image scan reports and CycloneDX SBOM are present. | Image provenance and remediation of remaining vulnerabilities require further validation. | P2 | Open |
 | RR-07 | M07 | Synthetic detection tests and chain-of-custody manifest are present. | Synthetic events do not establish production detection effectiveness. Hashes establish integrity since manifest creation, not source authenticity or a complete chain of custody. | P2 | Open |
-| RR-08 | M08 | RBAC tests passed 6/6 and four NetworkPolicy client-side dry-run checks passed. Isolated single-node validation using Calico v3.33.1 and Kubernetes v1.37.0 demonstrated same-namespace ingress allow/deny, DNS/HTTP egress default-deny and restricted allowlist behavior, cross-namespace ingress allow/deny, and cross-namespace egress DNS/HTTP default-deny and restricted allowlist behavior. Isolated two-node validation demonstrated cross-node HTTP baseline connectivity, default-deny ingress, restricted authorized-client allowance, and unauthorized-client denial. Evidence: `m08-networkpolicy-enforcement-validation.md`, `evidence/m08/m08-egress-networkpolicies.yaml`, `evidence/m08/cross-namespace/`, `evidence/m08/cross-namespace-egress/`, and `evidence/m08/multi-node-ingress/`, with SHA256 manifests. | Additional egress protocols/destinations and multi-node egress, packet-level evidence, long-duration resilience and production validation remain outstanding. Timeout observations are consistent with policy denial but do not independently prove the packet-drop mechanism. | P1 | Open |
+| RR-08 | M08 | RBAC tests passed 6/6 and four NetworkPolicy client-side dry-run checks passed. Isolated single-node validation using Calico v3.33.1 and Kubernetes v1.37.0 demonstrated same-namespace ingress/egress and cross-namespace ingress/egress DNS/HTTP allow/deny behavior. Isolated two-node validation demonstrated cross-node ingress baseline, default-deny, restricted allow and unauthorized-client denial, plus egress DNS/HTTP baseline, default-deny observations and restricted allowlist success. Evidence: `m08-networkpolicy-enforcement-validation.md`, `evidence/m08/m08-egress-networkpolicies.yaml`, `evidence/m08/cross-namespace/`, `evidence/m08/cross-namespace-egress/`, `evidence/m08/multi-node-ingress/`, and `evidence/m08/multi-node-egress/`, with SHA256 manifests. | Additional egress protocols/destinations, packet-level evidence, long-duration resilience and production validation remain outstanding. Timeout observations are consistent with policy denial but do not independently prove the packet-drop mechanism. | P1 | Open |
 | RR-09 | M09 | GPG AES-256 encrypted backup and SHA256 integrity checks passed. Three files were restored and compared. | Backup is local to WSL. Offsite and immutable storage, automated retention and host-loss recovery are not established. RPO 24h and RTO 4h have not been measured. | P1 | Open |
 | RR-10 | M10 | Anonymous MQTT connection was rejected. Architecture and assessment documentation are present. | MQTT ACL and TLS enforcement are not evidenced. No live OT/ICS or mobile application security test was performed. | P1 | Open |
 | RR-11 | M11 | Enterprise architecture and security design documentation are present. | Integrated design documentation does not establish a deployed or production-certified environment. | P3 | Open |
@@ -44,12 +44,12 @@ by this review.
 - **RR-08 / M08:** Same-namespace ingress, selected DNS/HTTP egress,
   cross-namespace ingress and egress DNS/HTTP allow/deny flows were
   validated in an explicitly approved isolated single-node Calico test
-  cluster. Multi-node ingress baseline, default-deny, restricted allow,
-  and unauthorized-client denial were also validated in the isolated
-  two-node cluster. Retain the report and evidence. Perform multi-node
-  egress and additional protocol/destination tests before considering
-  closure. Packet-level proof and production enforcement remain outside
-  the validated scope.
+  cluster. Multi-node ingress allow/deny and selected DNS/HTTP egress
+  baseline, default-deny and restricted allowlist scenarios were also
+  validated in the isolated two-node cluster. Retain the report and
+  evidence. Perform additional protocol/destination tests before
+  considering closure. Packet-level proof and production enforcement
+  remain outside the validated scope.
 - **RR-09 / M09:** Define an approved offsite or immutable backup target.
   Conduct a controlled recovery exercise and measure actual RPO and RTO.
 - **RR-10 / M10:** Validate MQTT ACL and TLS configuration in an isolated

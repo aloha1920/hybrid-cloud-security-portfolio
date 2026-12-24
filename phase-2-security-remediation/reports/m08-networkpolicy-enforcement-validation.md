@@ -327,14 +327,45 @@ deny scenarios in the isolated two-node Calico environment. Timeout
 observations are consistent with policy denial but are not packet-level
 proof of the precise drop mechanism.
 
-## 10. Limitations and Residual Risks
+## 10. Multi-Node Egress Validation
+
+Multi-node egress validation was performed in the isolated
+`m08-netpol-test` Minikube profile using Calico v3.33.1 and
+Kubernetes v1.37.0.
+
+The egress test client was scheduled on the control-plane node
+(`m08-netpol-test`), while the NGINX server was scheduled on the
+worker node (`m08-netpol-test-m02`).
+
+The following scenarios were validated:
+
+1. Baseline DNS resolution and cross-node HTTP connectivity succeeded.
+2. Default-deny egress caused DNS resolution to time out.
+3. Default-deny egress caused direct HTTP connectivity to time out.
+4. A restricted egress allowlist permitted DNS to CoreDNS on UDP/TCP
+   port 53 and HTTP to the NGINX server on TCP port 80.
+5. DNS resolution and cross-node HTTP access succeeded after the
+   restricted allowlist was applied.
+
+The baseline, deny and allow Jobs completed successfully (`Complete 1/1`).
+The deny observations are consistent with NetworkPolicy enforcement,
+but are not packet-level proof of the precise drop mechanism.
+
+Evidence is retained in:
+`evidence/m08/multi-node-egress/`
+
+The evidence directory contains Job exports, NetworkPolicy exports,
+Pod placement, three test logs and a SHA256 manifest.
+All six evidence files passed checksum verification.
+
+## 11. Limitations and Residual Risks
 
 The following areas remain unvalidated:
 
 1. Additional cross-namespace egress protocols and destinations.
 2. UDP and non-HTTP application traffic beyond the DNS tests.
 3. External network ingress and egress.
-4. Multi-node egress enforcement and additional cross-node protocols and destinations.
+4. Additional multi-node egress protocols and destinations beyond the tested DNS and HTTP flows.
 5. Long-duration policy behavior and resilience.
 6. Production cluster behavior and operational monitoring.
 7. Packet-level evidence or independent Calico flow-log confirmation.
@@ -342,7 +373,7 @@ The following areas remain unvalidated:
 The timeout results are consistent with NetworkPolicy enforcement, but do
 not independently prove the precise packet-drop mechanism.
 
-## 11. Conclusion
+## 12. Conclusion
 
 The isolated M08 validation demonstrated:
 
@@ -362,17 +393,19 @@ The isolated M08 validation demonstrated:
   separate nodes.
 - Multi-node default-deny ingress and unauthorized-client denial were
   observed; restricted authorized-client HTTP access succeeded.
+- Multi-node egress default-deny observations were recorded for DNS
+  and HTTP; the restricted DNS and HTTP allowlist restored connectivity.
 
 **Overall assessment:** The tested same-namespace and cross-namespace
 ingress and selected egress scenarios passed in the isolated single-node
-environment. The tested multi-node ingress scenarios also passed in the
-isolated two-node Minikube environment.
+environment. The tested multi-node ingress and selected DNS/HTTP egress scenarios
+also passed in the isolated two-node Minikube environment.
 
 This report records lab validation evidence only. It does not claim that
 all network security controls have been tested or that the configuration
 is production-certified.
 
-## 12. Safety and Scope
+## 13. Safety and Scope
 
 All validation workloads and NetworkPolicies were created in the
 isolated `m08-netpol-test` Minikube profile, across the

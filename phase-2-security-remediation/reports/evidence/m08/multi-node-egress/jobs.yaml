@@ -1,0 +1,260 @@
+apiVersion: v1
+items:
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-egress-baseline-v2","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"multinode-egress-client"}},"spec":{"containers":[{"command":["/bin/sh","-c","set -e\necho \"Testing DNS resolution...\"\nnslookup multinode-server.m08-multinode-test.svc.cluster.local\necho \"MULTINODE EGRESS DNS BASELINE PASS\"\necho \"Testing cross-node HTTP...\"\nwget -qO- --timeout=10 http://multinode-server.m08-multinode-test.svc.cluster.local/ | grep -q \"Welcome to nginx\"\necho \"MULTINODE EGRESS HTTP BASELINE PASS\"\n"],"image":"busybox:1.36","name":"test"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T04:54:15Z"
+    generation: 1
+    labels:
+      app: multinode-egress-client
+      batch.kubernetes.io/controller-uid: 986068d0-a192-4d19-8370-f33424ea9e44
+      batch.kubernetes.io/job-name: multinode-egress-baseline-v2
+      controller-uid: 986068d0-a192-4d19-8370-f33424ea9e44
+      job-name: multinode-egress-baseline-v2
+    name: multinode-egress-baseline-v2
+    namespace: m08-multinode-test
+    resourceVersion: "21653"
+    uid: 986068d0-a192-4d19-8370-f33424ea9e44
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: 986068d0-a192-4d19-8370-f33424ea9e44
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: multinode-egress-client
+          batch.kubernetes.io/controller-uid: 986068d0-a192-4d19-8370-f33424ea9e44
+          batch.kubernetes.io/job-name: multinode-egress-baseline-v2
+          controller-uid: 986068d0-a192-4d19-8370-f33424ea9e44
+          job-name: multinode-egress-baseline-v2
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            set -e
+            echo "Testing DNS resolution..."
+            nslookup multinode-server.m08-multinode-test.svc.cluster.local
+            echo "MULTINODE EGRESS DNS BASELINE PASS"
+            echo "Testing cross-node HTTP..."
+            wget -qO- --timeout=10 http://multinode-server.m08-multinode-test.svc.cluster.local/ | grep -q "Welcome to nginx"
+            echo "MULTINODE EGRESS HTTP BASELINE PASS"
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: test
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T04:54:18Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T04:54:18Z"
+      lastTransitionTime: "2026-12-24T04:54:18Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T04:54:18Z"
+      lastTransitionTime: "2026-12-24T04:54:18Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T04:54:15Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-egress-deny-test","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"multinode-egress-client"}},"spec":{"containers":[{"command":["/bin/sh","-c","echo \"Testing DNS egress denial...\"\nif nslookup multinode-server.m08-multinode-test.svc.cluster.local; then\n  echo \"UNEXPECTED: DNS EGRESS ALLOWED\"\nelse\n  echo \"MULTINODE EGRESS DNS DENY OBSERVED\"\nfi\n\necho \"Testing direct cross-node HTTP egress denial...\"\nif wget -qO- --timeout=5 http://10.111.13.154/; then\n  echo \"UNEXPECTED: HTTP EGRESS ALLOWED\"\nelse\n  echo \"MULTINODE EGRESS HTTP DENY OBSERVED\"\nfi\n"],"image":"busybox:1.36","name":"test"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T04:57:41Z"
+    generation: 1
+    labels:
+      app: multinode-egress-client
+      batch.kubernetes.io/controller-uid: be6bb84a-4c76-4286-8b40-b3390aa73a8c
+      batch.kubernetes.io/job-name: multinode-egress-deny-test
+      controller-uid: be6bb84a-4c76-4286-8b40-b3390aa73a8c
+      job-name: multinode-egress-deny-test
+    name: multinode-egress-deny-test
+    namespace: m08-multinode-test
+    resourceVersion: "22007"
+    uid: be6bb84a-4c76-4286-8b40-b3390aa73a8c
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: be6bb84a-4c76-4286-8b40-b3390aa73a8c
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: multinode-egress-client
+          batch.kubernetes.io/controller-uid: be6bb84a-4c76-4286-8b40-b3390aa73a8c
+          batch.kubernetes.io/job-name: multinode-egress-deny-test
+          controller-uid: be6bb84a-4c76-4286-8b40-b3390aa73a8c
+          job-name: multinode-egress-deny-test
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Testing DNS egress denial..."
+            if nslookup multinode-server.m08-multinode-test.svc.cluster.local; then
+              echo "UNEXPECTED: DNS EGRESS ALLOWED"
+            else
+              echo "MULTINODE EGRESS DNS DENY OBSERVED"
+            fi
+
+            echo "Testing direct cross-node HTTP egress denial..."
+            if wget -qO- --timeout=5 http://10.111.13.154/; then
+              echo "UNEXPECTED: HTTP EGRESS ALLOWED"
+            else
+              echo "MULTINODE EGRESS HTTP DENY OBSERVED"
+            fi
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: test
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T04:57:55Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T04:57:55Z"
+      lastTransitionTime: "2026-12-24T04:57:55Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T04:57:55Z"
+      lastTransitionTime: "2026-12-24T04:57:55Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T04:57:41Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+- apiVersion: batch/v1
+  kind: Job
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"multinode-egress-allow-test","namespace":"m08-multinode-test"},"spec":{"backoffLimit":0,"template":{"metadata":{"labels":{"app":"multinode-egress-client"}},"spec":{"containers":[{"command":["/bin/sh","-c","set -e\necho \"Testing allowed DNS...\"\nnslookup multinode-server.m08-multinode-test.svc.cluster.local\necho \"MULTINODE EGRESS DNS ALLOW PASS\"\necho \"Testing allowed cross-node HTTP...\"\nwget -qO- --timeout=10 http://multinode-server.m08-multinode-test.svc.cluster.local/ | grep -q \"Welcome to nginx\"\necho \"MULTINODE EGRESS HTTP ALLOW PASS\"\n"],"image":"busybox:1.36","name":"test"}],"nodeSelector":{"kubernetes.io/hostname":"m08-netpol-test"},"restartPolicy":"Never"}}}}
+    creationTimestamp: "2026-12-24T05:00:05Z"
+    generation: 1
+    labels:
+      app: multinode-egress-client
+      batch.kubernetes.io/controller-uid: e87c5b5a-5855-468b-943e-9073162b145c
+      batch.kubernetes.io/job-name: multinode-egress-allow-test
+      controller-uid: e87c5b5a-5855-468b-943e-9073162b145c
+      job-name: multinode-egress-allow-test
+    name: multinode-egress-allow-test
+    namespace: m08-multinode-test
+    resourceVersion: "22235"
+    uid: e87c5b5a-5855-468b-943e-9073162b145c
+  spec:
+    backoffLimit: 0
+    completionMode: NonIndexed
+    completions: 1
+    manualSelector: false
+    parallelism: 1
+    podReplacementPolicy: TerminatingOrFailed
+    selector:
+      matchLabels:
+        batch.kubernetes.io/controller-uid: e87c5b5a-5855-468b-943e-9073162b145c
+    suspend: false
+    template:
+      metadata:
+        labels:
+          app: multinode-egress-client
+          batch.kubernetes.io/controller-uid: e87c5b5a-5855-468b-943e-9073162b145c
+          batch.kubernetes.io/job-name: multinode-egress-allow-test
+          controller-uid: e87c5b5a-5855-468b-943e-9073162b145c
+          job-name: multinode-egress-allow-test
+      spec:
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - |
+            set -e
+            echo "Testing allowed DNS..."
+            nslookup multinode-server.m08-multinode-test.svc.cluster.local
+            echo "MULTINODE EGRESS DNS ALLOW PASS"
+            echo "Testing allowed cross-node HTTP..."
+            wget -qO- --timeout=10 http://multinode-server.m08-multinode-test.svc.cluster.local/ | grep -q "Welcome to nginx"
+            echo "MULTINODE EGRESS HTTP ALLOW PASS"
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          name: test
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: m08-netpol-test
+        restartPolicy: Never
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    completionTime: "2026-12-24T05:00:08Z"
+    conditions:
+    - lastProbeTime: "2026-12-24T05:00:08Z"
+      lastTransitionTime: "2026-12-24T05:00:08Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: SuccessCriteriaMet
+    - lastProbeTime: "2026-12-24T05:00:08Z"
+      lastTransitionTime: "2026-12-24T05:00:08Z"
+      message: Reached expected number of succeeded pods
+      reason: CompletionsReached
+      status: "True"
+      type: Complete
+    ready: 0
+    startTime: "2026-12-24T05:00:05Z"
+    succeeded: 1
+    terminating: 0
+    uncountedTerminatedPods: {}
+kind: List
+metadata:
+  resourceVersion: ""
