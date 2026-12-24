@@ -1,0 +1,15 @@
+{
+  "dataset": "SYNTHETIC",
+  "records": [
+    {
+      "id": "TEST-001",
+      "name": "Alex Example",
+      "email": "alex@example.invalid"
+    },
+    {
+      "id": "TEST-002",
+      "name": "Sam Sample",
+      "email": "sam@example.invalid"
+    }
+  ]
+}

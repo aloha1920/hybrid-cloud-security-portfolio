@@ -28,5 +28,31 @@
     "No automated scheduling or retention rotation was implemented.",
     "Host or storage loss resilience was not tested."
   ],
-  "validated_at": "2026-12-22T08:16:58.560963+00:00"
+  "validated_at": "2026-12-22T08:16:58.560963+00:00",
+  "additional_backup_tests": {
+    "tested_at": "2026-12-24",
+    "backup_archive": "m09-cyber-recovery-backup-disaster-recovery/backup/m09-synthetic-backup-2026-12-24.tar.gz.gpg",
+    "encryption": "GPG symmetric AES-256",
+    "sha256": "a6d42aee4d7a8caa0e849cc581b2573f03613a4fd8b779369724efae89dfa948",
+    "integrity_check": "PASS",
+    "backup_permissions": "0600",
+    "checksum_manifest_permissions": "0600",
+    "recovery_destination": "m09-cyber-recovery-backup-disaster-recovery/recovery/restore-test-2026-12-24b",
+    "files_restored": 3,
+    "restored_files": [
+      "application-config.txt",
+      "customer-records.json",
+      "transaction-log.csv"
+    ],
+    "decryption": "PASS",
+    "content_comparison": "PASS",
+    "result": "PASS",
+    "rpo_measured": false,
+    "rto_measured": false,
+    "notes": [
+      "A previous archive failed decryption with the available credential.",
+      "The original archive was preserved unchanged.",
+      "The new archive was independently decrypted and restored successfully."
+    ]
+  }
 }
