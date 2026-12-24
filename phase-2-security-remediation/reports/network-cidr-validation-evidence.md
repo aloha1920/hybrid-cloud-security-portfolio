@@ -124,6 +124,32 @@ The following remain pending:
 
 The current automated result does not establish that the complete hybrid network is conflict-free.
 
+### 8.1 Historical AWS Assessment and Current Access Status
+
+The M02 AWS assessment dated 2026-12-24 records:
+
+- Successful AWS CLI STS identity verification at the time.
+- Terraform profile: `terraform-bridge`.
+- Authentication through the AWS CLI credential process
+  using temporary credentials.
+- Terraform plan: 21 additions, 0 changes, 0 destructions.
+- No Terraform apply or destroy performed.
+
+Subsequent checks of the current WSL environment found:
+
+- No AWS CLI profiles listed.
+- The `terraform-bridge` profile is not available.
+- No AWS configuration files found in the inspected
+  WSL and Windows locations.
+
+These current environment findings do not invalidate
+the historical assessment. They mean that live AWS
+revalidation cannot currently be repeated from this
+environment.
+
+Current live AWS VPC and subnet verification remains
+pending until authorized AWS access is restored.
+
 ## 9. Security and Deployment Boundary
 
 - No Terraform apply was performed.

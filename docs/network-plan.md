@@ -189,6 +189,35 @@ Before approving a unified address plan:
 | Complete CIDR overlap validation | Range-based validation results | Pending |
 | Final unified M02/M11 addressing plan | Reviewed and approved network plan | Pending |
 
+### 9.1 Historical AWS Assessment and Current Access Status
+
+The M02 AWS account and network assessment dated 2026-12-24
+records successful AWS CLI STS identity verification and
+Terraform authentication through the `terraform-bridge`
+profile using the AWS CLI credential process.
+
+The historical assessment recorded:
+
+- AWS Region: `eu-north-1`
+- Existing VPC: `vpc-02e584d01e2312728`
+- Existing VPC CIDR: `172.31.0.0/16`
+- Terraform plan: 21 additions, 0 changes, 0 destructions
+- No Terraform apply or destroy performed.
+- No AWS infrastructure deployment performed.
+
+Current WSL environment checks found no configured AWS CLI
+profiles and no AWS configuration files in the inspected
+WSL and Windows locations. The historical
+`terraform-bridge` profile is therefore not currently
+available in this environment.
+
+This does not invalidate the historical assessment.
+It means current live AWS verification remains pending
+until authorized access is restored.
+
+No AWS account creation, credential rotation or
+infrastructure modification is authorized by this record.
+
 ## 10. Document Status
 
 **Current status:** DRAFT — NOT APPROVED FOR DEPLOYMENT.
