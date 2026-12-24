@@ -1,17 +1,68 @@
 {
   "module": "M10 - OT/ICS, IoT & Mobile Security",
-  "artifact_validation": "PASS",
+  "validation_scope": "Isolated MQTT test broker only; no production deployment",
+  "artifact_validation": "PASS - existing architecture and assessment artifacts present",
   "anonymous_mqtt_connection_test": "PASS - anonymous connection rejected",
-  "mqtt_connack_return_code": 5,
-  "mqtt_acl": "DESIGN ONLY - NOT APPLIED OR TESTED",
-  "ot_ics": "REFERENCE ARCHITECTURE AND THREAT MODEL DOCUMENTED",
-  "mobile_security": "ASSESSMENT PLAN DOCUMENTED - NO APP TESTED",
-  "existing_mosquitto_container_modified": false,
+  "mqtt_password_authentication": "PASS - authenticated MQTT connections established for dedicated test identities",
+  "mqtt_acl": {
+    "status": "PASS - isolated broker topic authorization behavior verified",
+    "sensor_publisher_telemetry_publish": "PASS",
+    "monitoring_subscriber_telemetry_receive": "PASS",
+    "monitoring_subscriber_config_receive": "NOT OBSERVED",
+    "device_admin_config_read_write": "PASS",
+    "device_admin_telemetry_read": "PASS",
+    "device_admin_unauthorized_topic_publish": "PASS - broker log explicitly recorded Denied PUBLISH",
+    "tls_sensor_publisher_unauthorized_config_publish": "PASS - broker log explicitly recorded Denied PUBLISH"
+  },
+  "mqtt_tls": {
+    "status": "PASS - isolated TLS listener validated",
+    "listener": "127.0.0.1:8884",
+    "server_name": "localhost",
+    "hostname_verification": "PASS",
+    "trusted_ca_verification": "PASS - corrected CA certificate with CA:TRUE and critical keyCertSign,cRLSign",
+    "wrong_ca_negative_test": "PASS - certificate verification rejected",
+    "wrong_hostname_negative_test": "PASS - hostname mismatch rejected",
+    "tls_1_2": "PASS - explicitly negotiated and verified",
+    "tls_1_3": "PASS - observed during default OpenSSL handshake",
+    "mqtt_over_tls_telemetry_delivery": "PASS",
+    "mqtt_over_tls_unauthorized_config_publish": "PASS - broker log explicitly recorded Denied PUBLISH"
+  },
+  "isolated_broker": {
+    "container": "m10-mqtt-isolated-test",
+    "image": "eclipse-mosquitto:2.0",
+    "host_ports": [
+      "127.0.0.1:1884",
+      "127.0.0.1:8884"
+    ],
+    "existing_m10_mosquitto_container_modified": false,
+    "container_running_at_inspection": true,
+    "oom_killed": false,
+    "restart_count": 0,
+    "runtime_user": "1000:1000",
+    "privileged": false,
+    "config_mount_read_only": true,
+    "root_filesystem_read_only": false,
+    "capability_drop_configured": false,
+    "resource_limits_configured": false
+  },
+  "file_permissions_observed": {
+    "config_directory": "0750",
+    "data_directory": "0755",
+    "password_file": "0640",
+    "acl_file": "0640",
+    "server_private_key": "0640",
+    "ca_private_key": "0600"
+  },
+  "ot_ics": "REFERENCE ARCHITECTURE AND THREAT MODEL DOCUMENTED - NO LIVE OT/ICS DEVICE TESTED",
+  "mobile_security": "ASSESSMENT PLAN DOCUMENTED - NO MOBILE APPLICATION TESTED",
   "secrets_recorded": false,
   "limitations": [
-    "MQTT password authentication not independently tested",
-    "MQTT topic ACL behavior not tested",
-    "TLS not evidenced in inspected configuration",
-    "No live OT/ICS device or mobile application tested"
-  ]
+    "Testing was performed only against the isolated MQTT test broker; results do not establish security of the pre-existing broker or production systems.",
+    "The original CA certificate lacked a Key Usage extension. A corrected CA certificate was generated using the same CA public/private key pair and used for successful client-side TLS verification.",
+    "The broker container still has a writable root filesystem, no configured capability dropping, and no memory, CPU, or PID limits.",
+    "Monitoring subscriber config subscription returned SUBACK success; config message non-delivery was observed, but subscription denial was not established.",
+    "No live OT/ICS device, industrial protocol environment, or mobile application was tested.",
+    "No production deployment, penetration test, or independent third-party assessment was performed."
+  ],
+  "overall_status": "PARTIAL PASS - isolated MQTT authentication, ACL enforcement, and TLS validation evidenced; remaining scope and hardening limitations remain open"
 }
