@@ -74,3 +74,11 @@ Before any deployment:
 - CIDR differences are documented.
 - Hybrid connectivity and trust boundaries are specified.
 - Deployment remains blocked pending validation and explicit approval.
+
+## Network Address Plan Reference
+
+See the portfolio-wide [Network Address Plan](../../docs/network-plan.md)
+for the consolidated comparison of M02 and M11 proposed CIDR ranges,
+recorded network inventory, validation gaps and change-control status.
+
+The plan remains a draft and does not authorize infrastructure changes.

@@ -119,3 +119,11 @@ DNS forwarding/resolution between on-premises and AWS, required application flow
 ## Change-control statement
 
 This M02 deliverable includes architecture design and Terraform configuration/plan review. The latest plan proposes 21 resources to add, 0 to change and 0 to destroy. **No AWS infrastructure changes were made and no `terraform apply` was executed.** VPN connectivity, VPC endpoints and any future NAT Gateway remain design decisions/prerequisites and have not been provisioned.
+
+## Network Address Plan Reference
+
+See the portfolio-wide [Network Address Plan](docs/network-plan.md)
+for the consolidated comparison of M02 and M11 proposed CIDR ranges,
+recorded network inventory, validation gaps and change-control status.
+
+The plan remains a draft and does not authorize infrastructure changes.

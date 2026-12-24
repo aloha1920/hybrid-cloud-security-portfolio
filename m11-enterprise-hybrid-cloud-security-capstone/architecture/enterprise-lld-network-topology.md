@@ -156,3 +156,11 @@ IoT / OT
 - No cloud resources have been deployed.
 - Proposed ports and CIDRs require implementation-time validation.
 - This design does not claim production readiness.
+
+## Network Address Plan Reference
+
+See the portfolio-wide [Network Address Plan](../../docs/network-plan.md)
+for the consolidated comparison of M02 and M11 proposed CIDR ranges,
+recorded network inventory, validation gaps and change-control status.
+
+The plan remains a draft and does not authorize infrastructure changes.
